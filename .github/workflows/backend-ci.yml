@@ -40,7 +40,7 @@ jobs:
 
       - name: Run backend test suite and package the executable JAR
         working-directory: backend-bookstore-management-system
-        run: ./mvnw -B clean package
+        run: ./mvnw -s ../.github/maven-settings.xml -B clean package
 
       - name: Scan packaged Java dependency graph for HIGH and CRITICAL vulnerabilities
         uses: aquasecurity/trivy-action@v0.36.0
