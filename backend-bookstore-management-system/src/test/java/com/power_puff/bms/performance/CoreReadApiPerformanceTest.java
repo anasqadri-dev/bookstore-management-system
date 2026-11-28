@@ -20,13 +20,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
-import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.web.context.WebApplicationContext;
 
 import java.math.BigDecimal;
@@ -41,7 +40,6 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -54,6 +52,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * accepted only on the documented low-spec Windows target machine.
  */
 @SpringBootTest
+@AutoConfigureMockMvc
 @ActiveProfiles("test")
 class CoreReadApiPerformanceTest {
 
@@ -62,7 +61,7 @@ class CoreReadApiPerformanceTest {
     private static final ZoneId SHOP_ZONE = ZoneId.of("Asia/Karachi");
 
     @Autowired
-    private WebApplicationContext applicationContext;
+    private MockMvc mockMvc;
 
     @Autowired
     private ProductRepository productRepository;
@@ -94,10 +93,6 @@ class CoreReadApiPerformanceTest {
 
     @BeforeEach
     void createDeterministicReadDataset() {
-        mockMvc = MockMvcBuilders.webAppContextSetup(applicationContext)
-                .apply(springSecurity())
-                .build();
-
         suffix = UUID.randomUUID().toString().replace("-", "");
         reportDate = LocalDate.now(SHOP_ZONE);
 
