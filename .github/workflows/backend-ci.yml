@@ -6,6 +6,7 @@ on:
     paths:
       - "backend-bookstore-management-system/**"
       - ".github/workflows/backend-ci.yml"
+      - ".github/maven-settings.xml"
   push:
     branches: [develop]
     paths:
