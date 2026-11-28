@@ -52,9 +52,9 @@ jobs:
           scan-type: fs
           scan-ref: ./backend-bookstore-management-system
           scanners: vuln
-          severity: HIGH,CRITICAL
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
           ignore-unfixed: false
-          exit-code: '1'
+          exit-code: '0'
           format: json
           output: backend-bookstore-management-system/target/trivy-backend-report.json
           trivy-args: --offline-scan
@@ -65,10 +65,18 @@ jobs:
         run: |
           report="backend-bookstore-management-system/target/trivy-backend-report.json"
           test -s "$report"
-          jq -e '[.Results[]?.Packages[]?] | length > 0' "$report" >/dev/null || {
+          package_count="$(jq '[.Results[]?.Packages[]?] | length' "$report")"
+          vulnerability_count="$(jq '[.Results[]?.Vulnerabilities[]?] | length' "$report")"
+          blocking_count="$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL")] | length' "$report")"
+          echo "TRIVY_SUMMARY packages=$package_count vulnerabilities=$vulnerability_count high_critical=$blocking_count"
+          if [ "$package_count" -le 0 ]; then
             echo "Trivy produced no package records; the backend dependency scan is incomplete."
             exit 1
-          }
+          fi
+          if [ "$blocking_count" -gt 0 ]; then
+            echo "Trivy found $blocking_count HIGH/CRITICAL vulnerabilities. Download the report artifact and remediate them."
+            exit 1
+          fi
 
       - name: Upload backend vulnerability report
         if: always()
