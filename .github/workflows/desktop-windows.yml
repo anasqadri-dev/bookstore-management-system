@@ -8,6 +8,7 @@ on:
       - "frontend/**"
       - "backend-bookstore-management-system/**"
       - ".github/workflows/desktop-windows.yml"
+      - ".github/maven-settings.xml"
   push:
     branches: [develop]
     paths:
