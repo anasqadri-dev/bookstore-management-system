@@ -28,9 +28,9 @@ The workflows run on relevant pull requests and pushes, weekly on Monday, and ma
 
 ## Scanner data and limitations
 
-Trivy supports scanning Java JAR/WAR/PAR/EAR packages and Maven `pom.xml` files. The backend workflow scans the packaged Spring Boot JAR after Maven has resolved and packaged the application dependencies. This avoids a second online Maven metadata-resolution pass during the scan. Trivy still needs its vulnerability database to be available and updated. If Trivy cannot update that database or cannot inspect the packaged artifact, treat the scan as incomplete.
+Trivy supports scanning Java JAR/WAR/PAR/EAR packages and Maven `pom.xml` files. The backend workflow scans the packaged Spring Boot JAR after Maven has resolved and packaged the application dependencies. This avoids a second online Maven metadata-resolution pass during the scan. Trivy still needs its vulnerability database to be available and updated. If Trivy cannot update that database or cannot inspect the packaged artifact, treat the scan as incomplete. Maven Central also applies aggregate traffic limits; Sonatype recommends reducing unnecessary requests and using caching/repository infrastructure when HTTP 429 occurs.
 
-Reference: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/coverage/language/java/).
+References: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/coverage/language/java/), [Sonatype guidance on Maven Central HTTP 429](https://central.sonatype.org/faq/429-error/), and [Google Cloud guidance for the Maven Central mirror](https://docs.cloud.google.com/docs/buildpacks/java).
 
 ## Security and runtime boundaries
 
