@@ -119,6 +119,26 @@ describe("persisted receipt printing", () => {
         expect(printReceipt).toHaveBeenCalledTimes(1);
     });
 
+    it("reports a canceled desktop print result instead of treating it as success", async () => {
+        const user = userEvent.setup();
+        printReceipt.mockResolvedValueOnce(false);
+        render(<SalesPOS />);
+
+        await screen.findByRole("option", { name: /Acceptance Test Book/ });
+        await user.selectOptions(screen.getByLabelText("Select Book"), String(product.id));
+        await user.click(screen.getByRole("button", { name: /Add to Cart/ }));
+        await user.click(screen.getByRole("button", { name: "Confirm Cash Sale" }));
+        await screen.findByText("Saved receipt #42");
+
+        await user.click(screen.getByRole("button", { name: "Print receipt" }));
+
+        expect(await screen.findByRole("alert")).toHaveTextContent(
+            "Printing was canceled or did not complete.",
+        );
+        expect(apiRequest).toHaveBeenCalledTimes(4);
+        expect(printReceipt).toHaveBeenCalledTimes(1);
+    });
+
     it("prints a selected historical receipt without creating another sale", async () => {
         const user = userEvent.setup();
         render(<SalesHistory />);
