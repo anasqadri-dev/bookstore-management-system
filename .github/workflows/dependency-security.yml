@@ -11,6 +11,7 @@ on:
       - "backend-ci.yml"
       - ".github/workflows/backend-ci.yml"
       - ".github/workflows/dependency-security.yml"
+      - ".github/maven-settings.xml"
       - "docs/DEPENDENCY-SECURITY.md"
       - "security/test-fixtures/vulnerable-maven/**"
   push:
@@ -22,6 +23,7 @@ on:
       - "backend-bookstore-management-system/**"
       - ".github/workflows/backend-ci.yml"
       - ".github/workflows/dependency-security.yml"
+      - ".github/maven-settings.xml"
       - "security/test-fixtures/vulnerable-maven/**"
   schedule:
     - cron: "17 4 * * 1"
