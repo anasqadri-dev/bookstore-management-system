@@ -28,7 +28,7 @@ The workflows run on relevant pull requests and pushes, weekly on Monday, and ma
 
 ## Scanner data and limitations
 
-Trivy supports scanning Java JAR/WAR/PAR/EAR packages and Maven `pom.xml` files. The backend workflow scans the packaged Spring Boot JAR after Maven has resolved and packaged the application dependencies. This avoids a second online Maven metadata-resolution pass during the scan. Trivy still needs its vulnerability database to be available and updated. If Trivy cannot update that database or cannot inspect the packaged artifact, treat the scan as incomplete. Maven Central also applies aggregate traffic limits; Sonatype recommends reducing unnecessary requests and using caching/repository infrastructure when HTTP 429 occurs.
+Trivy supports Java JAR/WAR/PAR/EAR and Maven `pom.xml` scanning. The backend workflow scans the Maven project POM after `mvn package`, then uses `--offline-scan` so Maven metadata is read from the local repository populated by the build rather than downloaded again from Maven Central. Trivy still needs its vulnerability database to be available and updated. Its offline scan may skip dependencies whose POM metadata was not populated locally; the report must contain package records and should be reviewed for skipped or unresolved dependencies. Maven Central also applies aggregate traffic limits; Sonatype recommends reducing unnecessary requests and using caching/repository infrastructure when HTTP 429 occurs.
 
 References: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/coverage/language/java/), [Sonatype guidance on Maven Central HTTP 429](https://central.sonatype.org/faq/429-error/), and [Google Cloud guidance for the Maven Central mirror](https://docs.cloud.google.com/docs/buildpacks/java).
 
@@ -44,4 +44,4 @@ References: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/cover
 
 - Frontend npm audit: passed in the first PR validation run.
 - Trivy policy test: passed; the controlled fixture produced CVE-2021-44228 and a non-zero scan result.
-- Actual packaged backend scan: the initial POM scan was blocked by Maven Central HTTP 429. The scan has been moved to Backend CI after Maven packaging, where Trivy examines the resolved JAR. Check the latest Backend CI run before marking #302 complete.
+- Actual backend scan: the initial POM scan was blocked by Maven Central HTTP 429, while an early JAR attempt returned a metadata-only report. The current implementation scans the Maven POM after Maven packaging using the populated local repository and verifies that the report contains package records. The latest Backend CI run and resulting report must be checked before marking #302 complete.
