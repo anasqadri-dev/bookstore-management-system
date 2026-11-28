@@ -32,6 +32,21 @@ Use the packaged desktop app with internet disconnected. Use a clean, non-produc
 - Use the local loopback backend; no external internet or cloud services are part of the measurement.
 - Record failures, timeouts and loading-state duration. Do not discard slow samples without documenting the reason.
 
+### Automated CI sampling
+
+The backend test `CoreReadApiPerformanceTest.samplesAllCoreReadEndpointsAgainstTwoHundredLocalRecords` seeds 200 products, schools, suppliers, purchase orders and sales in the local test database. It collects 20 successful response samples for:
+
+- Product listing and SKU search
+- Low-stock products
+- Dashboard summary
+- School list
+- Supplier list
+- Purchase-order list
+- Sales report
+- Inventory report
+
+The test emits `CORE_READ_PERF` log lines with p50, p95, minimum and maximum response time. It does not fail solely because a shared GitHub runner is slow. These are repeatable CI regression measurements, not the final low-spec Windows acceptance result. The target machine's p95 values must still be recorded in the result table below.
+
 ### Required API paths
 
 Use an authenticated Admin session for Admin-only endpoints and a Staff session for shared read paths. Confirm the endpoint response is successful and its payload contains the expected data before recording latency.
