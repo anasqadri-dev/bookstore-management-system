@@ -61,7 +61,7 @@ Insert reviewed architecture diagram, ER diagram, screen list and UI prototype s
 | Suppliers/purchasing | Supplier records, purchase orders and goods-received workflow | `frontend/src/components/Suppliers.tsx`, `PurchaseOrders.tsx`, backend `supplier/` and `purchase/` |
 | Reports | Sales and inventory reports | `frontend/src/components/Reports.tsx`, backend `report/` |
 | Administration | Staff account management and database backup/restore | `frontend/src/components/Settings.tsx`, backend `user/` and `backup/`, desktop backup IPC |
-| Desktop | Electron process lifecycle, local services, bundled Java runtime and NSIS packaging | `desktop/main.cjs`, `preload.cjs`, `.github/workflows/desktop-windows.yml`; Windows Desktop CI #46169832116 |
+| Desktop | Electron process lifecycle, local services, bundled Java runtime and NSIS packaging | `desktop/main.cjs`, `preload.cjs`, `.github/workflows/desktop-windows.yml`; Windows Desktop CI #46170831992 |
 
 ## 6. Quality assurance
 
@@ -90,7 +90,7 @@ Open acceptance work after this code/documentation pass: offline clean-machine t
 
 ## 9. Quality metrics
 
-The latest backend CI performance run recorded 20 samples per read endpoint against a deterministic 200-record local fixture. Observed backend API p95 values: product list 25 ms, product search 9 ms, low-stock 5 ms, dashboard 7 ms, schools 6 ms, suppliers 5 ms, purchase orders 99 ms, sales report 17 ms, inventory report 9 ms. These were measured on a GitHub-hosted runner and are not target-PC or frontend navigation measurements. Test pass rate and executed requirements coverage are not calculated because all 50 designed test cases have not yet been individually executed. See [Quality Metrics Report](testing/QUALITY-METRICS-REPORT.md) for denominators and evidence.
+The latest backend CI performance run [#46170832030](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030) recorded 20 samples per read endpoint against a deterministic 200-record local fixture. Observed backend API p95 values: product list 23 ms, product search 5 ms, low-stock 3 ms, dashboard 5 ms, schools 4 ms, suppliers 4 ms, purchase orders 77 ms, sales report 7 ms, inventory report 11 ms. These were measured on a GitHub-hosted runner and are not target-PC or frontend navigation measurements. Test pass rate and executed requirements coverage are not calculated because all 50 designed test cases have not yet been individually executed. See [Quality Metrics Report](testing/QUALITY-METRICS-REPORT.md) for denominators and evidence.
 
 ## 10. Final release acceptance
 
