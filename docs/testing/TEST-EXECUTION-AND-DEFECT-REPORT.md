@@ -7,13 +7,13 @@
 | Stream | Workflow / commit | Observed status | What it establishes |
 |---|---|---|---|
 | Frontend CI after PR #381 | [Run 46159632038](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46159632038), commit 15e0f5937187acaee2958d4e1085617587a1c844 | Success | Configured frontend tests, lint and production build completed |
-| Windows Desktop CI after PR #381 | [Run 46159631965](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46159631965), same commit | In progress at last observation; refresh before submission | Not yet a final CI result; not physical Windows acceptance |
+| Windows Desktop CI after PR #381 | [Run 46159631965](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46159631965), commit 15e0f5937187acaee2958d4e1085617587a1c844 | Success | Backend Maven tests, Electron lifecycle/security tests, Windows NSIS installer build and artifact upload completed in CI; clean-machine testing remains separate |
 | Frontend CI for PR #381 head | [Run 43624827249](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/43624827249), head 358d65c6b1253ae2a5d9f3c6e621a2bfbb321aab | Success | Frontend workflow passed for the PR head |
 | Windows Desktop CI for PR #381 head | [Run 43624827235](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/43624827235), same PR head | Success | Desktop CI passed for PR head; does not prove physical printer/offline acceptance |
 | Dependency Security Audit for PR #380 | [Run 43604549678](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/43604549678) | Failed/incomplete | npm audit and detector passed; Maven scanner stopped when NVD returned HTTP 524 during feed update, then reported no documents |
-| Backend CI on earlier integration commit | [Run 43591348452](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/43591344558) | Historical success; re-run for release candidate | Backend workflow passed on a prior integration commit, not the current final release |
+| Backend CI on earlier integration commit | [Run 43591344558](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/43591344558) | Historical success; re-run for release candidate | Backend workflow passed on a prior integration commit, not the current final release |
 
-After PR #380 merge, Dependency Security Audit push run 46160008960 was queued for commit 8f97b0b7a2021fd8ef67e85f5dbca976fae55f36. Record its final result before submission.
+After PR #380 merged, Dependency Security Audit push run [46160008960](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46160008960) completed overall success: npm audit and the detector job passed, but Maven scanning was skipped. The detector attempted to use GITHUB_EVENT_BEFORE, which was empty in the push environment; git diff therefore had no base revision. Follow-up PR [#383](https://github.com/anasqadri-dev/bookstore-management-system/pull/383) changes the detector to read the before SHA from GITHUB_EVENT_PATH. Its PR run [46160658727](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46160658727) confirmed the detector succeeded and the Maven job started; record its final scan conclusion when available.
 
 ## 2. Manual execution register
 
