@@ -69,45 +69,31 @@ jobs:
       - name: Audit locked direct and transitive dependencies
         run: npm audit --package-lock-only --audit-level=high
 
-  maven-audit:
-    name: Maven dependency vulnerability audit
+  backend-dependency-audit:
+    name: Backend Maven dependency vulnerability audit
     needs: detect-changes
     if: needs.detect-changes.outputs.backend_pom == 'true'
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend-bookstore-management-system
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - name: Scan the Maven dependency manifest and backend dependency graph
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
-          distribution: temurin
-          java-version: "25"
-          cache: maven
-          cache-dependency-path: backend-bookstore-management-system/pom.xml
-      - name: Restore OWASP Dependency-Check database cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/dependency-check
-          key: dependency-check-${{ runner.os }}-${{ hashFiles('backend-bookstore-management-system/pom.xml') }}
-          restore-keys: |
-            dependency-check-${{ runner.os }}-
-      - name: Check backend dependencies for CVSS 7+ vulnerabilities
-        env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
-        run: |
-          delay=6000
-          args=(-B org.owasp:dependency-check-maven:12.1.8:check -DfailBuildOnCVSS=7 -Dformats=HTML,JSON -DnvdMaxRetryCount=20 -DdataDirectory="$HOME/.cache/dependency-check")
-          if [ -n "$NVD_API_KEY" ]; then
-            delay=600
-            args+=("-DnvdApiKey=$NVD_API_KEY")
-          fi
-          args+=("-DnvdApiDelay=$delay" "-DnvdValidForHours=24")
-          bash ./mvnw "${args[@]}"
-      - name: Upload vulnerability report
+          version: v0.76.2
+          scan-type: fs
+          scan-ref: ./backend-bookstore-management-system
+          scanners: vuln
+          vuln-type: library
+          severity: HIGH,CRITICAL
+          ignore-unfixed: false
+          exit-code: '1'
+          format: json
+          output: trivy-backend-report.json
+          hide-progress: true
+      - name: Upload backend vulnerability report
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: backend-dependency-check
-          path: backend-bookstore-management-system/target/dependency-check-report.*
+          name: backend-dependency-vulnerability-report
+          path: trivy-backend-report.json
           if-no-files-found: ignore
