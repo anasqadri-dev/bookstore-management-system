@@ -42,7 +42,10 @@ jobs:
               changed=true
             fi
           elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            if git diff --name-only "$GITHUB_EVENT_BEFORE" "$GITHUB_SHA" | grep -Eq "^(backend-bookstore-management-system/pom.xml|.github/workflows/dependency-security.yml)$"; then
+            before_sha="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")"
+            if [ -z "$before_sha" ] || [ "$before_sha" = "0000000000000000000000000000000000000000" ]; then
+              changed=true
+            elif git diff --name-only "$before_sha" "$GITHUB_SHA" | grep -Eq "^(backend-bookstore-management-system/pom.xml|.github/workflows/dependency-security.yml)$"; then
               changed=true
             fi
           else
