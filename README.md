@@ -84,6 +84,7 @@ The [frontend CI workflow](.github/workflows/frontend-ci.yml) runs `npm ci`, `np
 
 ## Documentation
 
+- [SQE documentation index and deliverable status](docs/README.md)
 - [Software Requirements Specification (SRS)](docs/requirements/Bookstore-Management-System-SRS.pdf)
 - [Software Design Specification (SDS)](docs/design/Bookstore-Management-System-SDS.pdf)
 - [Implementation alignment supplement](docs/design/IMPLEMENTATION-ALIGNMENT.md) — current screen map, role access, and implemented/planned architecture
