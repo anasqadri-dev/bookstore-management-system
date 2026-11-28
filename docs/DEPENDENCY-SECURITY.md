@@ -16,7 +16,7 @@ The workflows run on relevant pull requests and pushes, weekly on Monday, and ma
 - **LOW/MEDIUM findings:** are retained in the report artifact and must be triaged and assigned for remediation according to exposure and availability of fixed versions.
 - **Unfixed findings:** are not ignored automatically. A finding is reviewed and either fixed or documented as a formally approved exception.
 - **Scanner failure:** an unavailable vulnerability database, missing report, failed package build or incomplete scan is not a clean result.
-- **Policy regression:** the isolated Log4Shell fixture must produce a report containing CVE-2021-44228 and a non-zero scan result. The policy-test job fails if it does not.
+- **Policy regression:** the isolated Log4Shell fixture's POM is resolved through the same Maven mirror/cache as the application. The fixture scan must produce a report containing CVE-2021-44228 and a non-zero scan result. A missing report, repository failure or absent CVE fails the policy-test job.
 
 ## Triage procedure
 
@@ -44,5 +44,5 @@ References: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/cover
 ## Current evidence status
 
 - Frontend npm audit: passed on PR #385 validation commit `160836ae8ea6498c241c724b5c17ce12f2cf451d`.
-- Trivy policy test: passed; the controlled fixture produced CVE-2021-44228 and a non-zero scan result.
+- Trivy policy test: prior successful runs passed; the most recent run failed because the fixture's direct Maven Central lookup returned HTTP 429 and no report was produced. The fixture setup now pre-resolves the dependency through the mirror and shares `~/.m2/settings.xml` with Trivy; re-check the latest run before closing #302.
 - Actual backend scan: Backend CI run #46167250074 passed Maven packaging, offline POM scan and non-empty package-record assertion; however, Trivy documentation warns that offline mode can omit uncached transitive POMs. The current workflow change removes offline mode, supplies the Maven mirror through `~/.m2/settings.xml`, retains all severity levels and explicitly blocks HIGH/CRITICAL findings while exposing counts in CI logs. Re-check the latest run after the workflow update before closing #302.
