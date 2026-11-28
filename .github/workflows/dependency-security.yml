@@ -97,3 +97,38 @@ jobs:
           name: backend-dependency-vulnerability-report
           path: trivy-backend-report.json
           if-no-files-found: ignore
+  scanner-policy-test:
+    name: Verify high-severity dependency findings fail the scan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan the isolated Log4Shell fixture (failure expected)
+        id: expected-vulnerability-scan
+        continue-on-error: true
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: v0.76.2
+          scan-type: fs
+          scan-ref: ./security/test-fixtures/vulnerable-maven
+          scanners: vuln
+          vuln-type: library
+          severity: HIGH,CRITICAL
+          ignore-unfixed: false
+          exit-code: '1'
+          format: json
+          output: trivy-fixture-report.json
+          hide-progress: true
+      - name: Assert the scanner reports CVE-2021-44228 and exits non-zero
+        if: always()
+        env:
+          SCAN_OUTCOME: ${{ steps.expected-vulnerability-scan.outcome }}
+        run: |
+          if [ "$SCAN_OUTCOME" != "failure" ]; then
+            echo "Expected the controlled vulnerable fixture to fail the scan, got: $SCAN_OUTCOME"
+            exit 1
+          fi
+          if [ ! -s trivy-fixture-report.json ]; then
+            echo "Trivy did not produce a report; the policy test cannot be considered passed."
+            exit 1
+          fi
+          jq -e '.. | objects | select(.VulnerabilityID? == "CVE-2021-44228")' trivy-fixture-report.json >/dev/null
