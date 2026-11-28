@@ -49,22 +49,22 @@ The test emits `CORE_READ_PERF` log lines with p50, p95, minimum and maximum res
 
 ### Latest automated CI observations
 
-**Backend CI run:** [46167250074](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46167250074)  
-**Commit:** `160836ae8ea6498c241c724b5c17ce12f2cf451d`  
+**Backend CI run:** [46170832030](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030)  
+**Commit:** `948b75352d4f601a44d47712f49042dbf85ec9f8`  
 **Dataset:** 200 seeded records per relevant entity; 20 samples per endpoint.  
 **Machine:** GitHub-hosted Ubuntu runner (not the target Windows shop PC).
 
 | Endpoint | Samples | p50 (ms) | p95 (ms) | Min (ms) | Max (ms) |
 |---|---:|---:|---:|---:|---:|
-| Product listing | 20 | 8 | 25 | 7 | 46 |
-| Product search | 20 | 8 | 9 | 7 | 39 |
-| Low-stock products | 20 | 4 | 5 | 3 | 6 |
-| Dashboard summary | 20 | 4 | 7 | 4 | 39 |
-| School list | 20 | 4 | 6 | 3 | 16 |
-| Supplier list | 20 | 4 | 5 | 4 | 9 |
-| Purchase-order list | 20 | 48 | 99 | 31 | 100 |
-| Sales report | 20 | 6 | 17 | 6 | 17 |
-| Inventory report | 20 | 6 | 9 | 4 | 14 |
+| Product listing | 20 | 7 | 23 | 5 | 39 |
+| Product search | 20 | 4 | 5 | 3 | 24 |
+| Low-stock products | 20 | 2 | 3 | 2 | 4 |
+| Dashboard summary | 20 | 3 | 5 | 2 | 27 |
+| School list | 20 | 3 | 4 | 3 | 11 |
+| Supplier list | 20 | 3 | 4 | 2 | 7 |
+| Purchase-order list | 20 | 38 | 77 | 25 | 79 |
+| Sales report | 20 | 5 | 7 | 4 | 26 |
+| Inventory report | 20 | 9 | 11 | 4 | 11 |
 
 **Interpretation:** all nine measured backend API p95 values are below the SRS 3,000 ms threshold on the CI runner. These values do not establish performance on the minimum supported Windows machine, and they do not include frontend time-to-usable navigation/action measurements. Use them as an automated regression baseline only. Issue #296 remains open until target-PC and frontend action measurements are completed.
 
