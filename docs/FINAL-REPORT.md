@@ -12,7 +12,7 @@
 
 The project is a local-first, single-store Bookstore Management System to reduce manual inventory, sales, school-order and supplier workflows. The approved proposal and SRS specify a Windows desktop application with Admin and Staff access, local SQLite data, cash POS, inventory, school bulk orders/quotations, supplier purchases, reports, backup/restore and receipt/report printing.
 
-The repository contains a Spring Boot REST backend, Next.js/TypeScript frontend, Electron desktop runtime and Windows installer workflow. On PR #385 commit `160836ae8ea6498c241c724b5c17ce12f2cf451d`, Backend CI, Frontend CI, Dependency Security Audit and Windows Desktop CI all passed. The backend run included Maven package/tests, a Trivy Maven dependency scan with non-empty package-report validation and an uploaded report. The Windows run created and uploaded the NSIS installer. Release status remains subject to manual target-machine acceptance described below.
+The repository contains a Spring Boot REST backend, Next.js/TypeScript frontend, Electron desktop runtime and Windows installer workflow. On PR #385 commit `09a52e83447ff81d9ecb8c7457b59d92ff86da9e`, Backend CI, Frontend CI, Dependency Security Audit and Windows Desktop CI all passed. The backend scan analyzed 86 Maven packages and reported 0 vulnerabilities; the controlled Log4Shell fixture test correctly detected CVE-2021-44228 and returned non-zero. The Windows run created and uploaded the NSIS installer (artifact SHA-256 `657fbe94ecfbea5ead9159ff006448bb22a38acf295c2d6a42c2041b82023ef9`). Release status remains subject to manual target-machine acceptance described below.
 
 ## 2. Problem and objectives
 
@@ -61,7 +61,7 @@ Insert reviewed architecture diagram, ER diagram, screen list and UI prototype s
 | Suppliers/purchasing | Supplier records, purchase orders and goods-received workflow | `frontend/src/components/Suppliers.tsx`, `PurchaseOrders.tsx`, backend `supplier/` and `purchase/` |
 | Reports | Sales and inventory reports | `frontend/src/components/Reports.tsx`, backend `report/` |
 | Administration | Staff account management and database backup/restore | `frontend/src/components/Settings.tsx`, backend `user/` and `backup/`, desktop backup IPC |
-| Desktop | Electron process lifecycle, local services, bundled Java runtime and NSIS packaging | `desktop/main.cjs`, `preload.cjs`, `.github/workflows/desktop-windows.yml`; Windows Desktop CI #46167250104 |
+| Desktop | Electron process lifecycle, local services, bundled Java runtime and NSIS packaging | `desktop/main.cjs`, `preload.cjs`, `.github/workflows/desktop-windows.yml`; Windows Desktop CI #46169832116 |
 
 ## 6. Quality assurance
 
@@ -86,7 +86,7 @@ Attach CI URLs, terminal outputs, anonymized observation sheets and screenshots.
 
 Use the [Execution and Defect Report](testing/TEST-EXECUTION-AND-DEFECT-REPORT.md) and [Triage Log](testing/DEFECT-TRIAGE-LOG.md). For each confirmed defect include reproduction, expected/actual behavior, severity, priority, fix PR/commit and retest case.
 
-Open acceptance work after this code/documentation pass: offline clean-machine testing (#169), canonical SDS PDF update and second-member review (#300), first-time-clerk usability (#297), target-PC/frontend performance (#296), canonical SRS PDF update and second-member review (#293), physical thermal-printer acceptance (#291), actual Windows scaling/narrow-window validation (#237), and peer sign-off of the SQA/PR review requirement. Dependency scanning is now implemented and passed the current package-report checks; issue #302 should be closed after the release PR merges and the report is reviewed.
+Open acceptance work after this code/documentation pass: offline clean-machine testing (#169), canonical SDS PDF update and second-member review (#300), first-time-clerk usability (#297), target-PC/frontend performance (#296), canonical SRS PDF update and second-member review (#293), physical thermal-printer acceptance (#291), actual Windows scaling/narrow-window validation (#237), and peer sign-off of the SQA/PR review requirement. Dependency scanning is implemented and passed the latest report checks (86 packages, 0 findings); issue #302 can be closed after PR #385 merges.
 
 ## 9. Quality metrics
 
