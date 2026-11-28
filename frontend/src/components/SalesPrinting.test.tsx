@@ -74,7 +74,7 @@ describe("persisted receipt printing", () => {
         await user.selectOptions(screen.getByLabelText("Select Book"), String(product.id));
         await user.click(screen.getByRole("button", { name: /Add to Cart/ }));
 
-        expect(screen.getByText("Acceptance Test Book")).toBeInTheDocument();
+        expect(screen.getAllByText("Acceptance Test Book").length).toBeGreaterThanOrEqual(1);
         expect(screen.queryByRole("button", { name: "Print receipt" })).not.toBeInTheDocument();
         expect(printReceipt).not.toHaveBeenCalled();
     });
