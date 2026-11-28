@@ -45,7 +45,13 @@ jobs:
         working-directory: backend-bookstore-management-system
         run: ./mvnw -s ../.github/maven-settings.xml -B clean package
 
-      - name: Scan Maven dependency graph using the populated local repository
+      - name: Configure Maven Central mirror for Trivy dependency resolution
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.m2"
+          cp .github/maven-settings.xml "$HOME/.m2/settings.xml"
+
+      - name: Scan Maven dependency graph using the configured Central mirror
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           version: v0.76.2
@@ -57,7 +63,6 @@ jobs:
           exit-code: '0'
           format: json
           output: backend-bookstore-management-system/target/trivy-backend-report.json
-          trivy-args: --offline-scan
           hide-progress: true
 
       - name: Verify the vulnerability report contains analyzed Maven packages
