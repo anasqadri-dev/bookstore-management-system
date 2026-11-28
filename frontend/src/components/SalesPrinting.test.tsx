@@ -127,7 +127,7 @@ describe("persisted receipt printing", () => {
             name: "View saved receipt for sale 42",
         }));
         expect(screen.getByText("Saved Receipt — #42")).toBeInTheDocument();
-        expect(screen.getByText("Acceptance Test Book")).toBeInTheDocument();
+        expect(screen.getAllByText("Acceptance Test Book")).toHaveLength(2);
 
         await user.click(screen.getByRole("button", { name: "Print receipt" }));
 
