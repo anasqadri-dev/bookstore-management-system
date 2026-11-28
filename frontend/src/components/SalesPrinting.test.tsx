@@ -115,7 +115,7 @@ describe("persisted receipt printing", () => {
         await user.click(screen.getByRole("button", { name: "Print receipt" }));
 
         expect(await screen.findByRole("alert")).toHaveTextContent("Printer is unavailable.");
-        expect(apiRequest).toHaveBeenCalledTimes(4); // products, sale, saved receipt, refreshed products
+        await waitFor(() => expect(apiRequest).toHaveBeenCalledTimes(4)); // products, sale, saved receipt, refreshed products
         expect(printReceipt).toHaveBeenCalledTimes(1);
     });
 
