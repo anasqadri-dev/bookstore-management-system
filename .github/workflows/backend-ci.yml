@@ -6,11 +6,17 @@ on:
     paths:
       - "backend-bookstore-management-system/**"
       - ".github/workflows/backend-ci.yml"
+      - "docs/**"
+      - ".github/maven-settings.xml"
   push:
     branches: [develop]
     paths:
       - "backend-bookstore-management-system/**"
       - ".github/workflows/backend-ci.yml"
+      - "docs/**"
+  schedule:
+    - cron: "47 4 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -35,6 +41,53 @@ jobs:
         working-directory: backend-bookstore-management-system
         run: chmod +x mvnw
 
-      - name: Run backend test suite
+      - name: Run backend test suite and package the executable JAR
         working-directory: backend-bookstore-management-system
-        run: ./mvnw -B clean test
+        run: ./mvnw -s ../.github/maven-settings.xml -B clean package
+
+      - name: Configure Maven Central mirror for Trivy dependency resolution
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.m2"
+          cp .github/maven-settings.xml "$HOME/.m2/settings.xml"
+
+      - name: Scan Maven dependency graph using the configured Central mirror
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          version: v0.76.2
+          scan-type: fs
+          scan-ref: ./backend-bookstore-management-system
+          scanners: vuln
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+          ignore-unfixed: false
+          exit-code: '0'
+          format: json
+          output: backend-bookstore-management-system/target/trivy-backend-report.json
+          hide-progress: true
+
+      - name: Verify the vulnerability report contains analyzed Maven packages
+        shell: bash
+        run: |
+          report="backend-bookstore-management-system/target/trivy-backend-report.json"
+          test -s "$report"
+          package_count="$(jq '[.Results[]?.Packages[]?] | length' "$report")"
+          vulnerability_count="$(jq '[.Results[]?.Vulnerabilities[]?] | length' "$report")"
+          blocking_count="$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL")] | length' "$report")"
+          echo "TRIVY_SUMMARY packages=$package_count vulnerabilities=$vulnerability_count high_critical=$blocking_count"
+          jq -r '.Results[]?.Vulnerabilities[]? | "TRIVY_FINDING severity=\(.Severity) id=\(.VulnerabilityID) package=\(.PkgName) installed=\(.InstalledVersion) fixed=\(.FixedVersion // "none")"' "$report"
+          if [ "$package_count" -le 0 ]; then
+            echo "Trivy produced no package records; the backend dependency scan is incomplete."
+            exit 1
+          fi
+          if [ "$blocking_count" -gt 0 ]; then
+            echo "Trivy found $blocking_count HIGH/CRITICAL vulnerabilities. Download the report artifact and remediate them."
+            exit 1
+          fi
+
+      - name: Upload backend vulnerability report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-dependency-vulnerability-report
+          path: backend-bookstore-management-system/target/trivy-backend-report.json
+          if-no-files-found: ignore

@@ -67,6 +67,26 @@ describe("Home session management", () => {
     expect(apiRequest).toHaveBeenNthCalledWith(2, "/api/auth/logout", { method: "POST" });
   });
 
+  it("keeps the sidebar and main content usable at compact desktop widths", async () => {
+    vi.mocked(apiRequest).mockResolvedValue(mockUser);
+    render(<Home />);
+
+    await screen.findByText(/Admin User/);
+
+    const sidebar = screen.getByRole("complementary");
+    const navigation = screen.getByRole("navigation");
+    const main = screen.getByRole("main");
+
+    expect(sidebar.className).toContain("md:w-[200px]");
+    expect(sidebar.className).not.toContain("md:w-[320px]");
+    expect(navigation.className).toContain("grid-cols-2");
+    expect(navigation.className).toContain("sm:grid-cols-3");
+    expect(navigation.className).toContain("md:grid-cols-1");
+    expect(main.className).toContain("min-w-0");
+    expect(main.className).toContain("max-w-full");
+    expect(main.className).toContain("overflow-x-hidden");
+  });
+
   it("returns to login even when backend logout fails", async () => {
     const user = userEvent.setup();
     vi.mocked(apiRequest).mockResolvedValueOnce(mockUser).mockRejectedValueOnce(new Error("Server unavailable"));

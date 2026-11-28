@@ -6,11 +6,13 @@ on:
     paths:
       - "frontend/**"
       - ".github/workflows/frontend-ci.yml"
+      - "docs/**"
   push:
     branches: [develop]
     paths:
       - "frontend/**"
       - ".github/workflows/frontend-ci.yml"
+      - "docs/**"
 
 permissions:
   contents: read
