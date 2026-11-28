@@ -4,29 +4,27 @@
 
 ## 0. Latest PR #385 verification — 2026-11-28
 
-**Validated commit:** `160836ae8ea6498c241c724b5c17ce12f2cf451d`  
+**Validated commit:** `09a52e83447ff81d9ecb8c7457b59d92ff86da9e`  
 **PR:** [#385](https://github.com/anasqadri-dev/bookstore-management-system/pull/385)
 
 | Stream | Run | Result | What actually passed |
 |---|---|---|---|
-| Backend CI | [46167250074](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46167250074) | Pass | `mvnw clean package`, complete Maven test suite, Trivy Maven POM scan using populated local repository, non-empty Trivy package-record assertion, report artifact upload |
-| Frontend CI | [46167250066](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46167250066) | Pass | Frontend unit/contract tests, receipt printing component tests, print cancellation/failure cases, responsive-shell regression, UI/session tests, ESLint and production build |
-| Dependency Security Audit | [46167250071](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46167250071) | Pass | npm HIGH/CRITICAL audit and controlled Log4Shell scanner-policy test |
-| Windows Desktop CI | [46167250104](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46167250104) | Pass | Standalone frontend, Maven backend package/tests, bundled Java runtime, Electron dependency audit, desktop process/security tests, NSIS installer build and upload |
+| Backend CI | [46169832079](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079) | Pass | Maven tests/package; Trivy mirror-backed Maven dependency scan; report package validation and artifact upload |
+| Frontend CI | [46169831982](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169831982) | Pass | Frontend unit/contract tests, receipt-print component tests including cancel/failure, responsive-shell regression, UI/session tests, ESLint and production build |
+| Dependency Security Audit | [46169832043](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832043) | Pass | npm HIGH/CRITICAL audit and controlled Log4Shell scanner-policy test |
+| Windows Desktop CI | [46169832116](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832116) | Pass | Standalone frontend, Maven backend package/tests, bundled Java runtime, Electron dependency audit, desktop process/security tests, NSIS installer build and upload |
 
-### Security interpretation
+### Dependency security result
 
-The Trivy scan runs with `severity: HIGH,CRITICAL` and `exit-code: 1`. It completed successfully, and a subsequent JSON assertion verified that package records were actually analyzed (the earlier metadata-only JAR scan is not used). Therefore this run reported no HIGH or CRITICAL Maven dependency finding under the configured Trivy scan and database. Lower-severity findings, unsupported/unresolved dependency metadata and scanner database completeness still need ordinary report triage; do not interpret the thresholded pass as proof of zero vulnerabilities of all severities.
+The application Trivy scan analyzed **86 Maven packages** and reported **0 vulnerabilities** in run #46169832079. The workflow verified a non-empty package list and uploaded the JSON report (artifact ID `15272589800`, 5,571 bytes). The controlled Log4Shell fixture scan passed in run #46169832043 after resolving the fixture through the configured Maven mirror; it detected CVE-2021-44228 and returned non-zero as expected. npm audit also passed. This is evidence for the dependencies and vulnerability database available during that run, not a guarantee against future disclosures.
 
-The report artifact is [available from Backend CI #46167250074](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46167250074). Artifact ID: `15271568759`; size 5,571 bytes. The controlled Log4Shell fixture test verifies that the scanner exits non-zero and reports CVE-2021-44228 on a known vulnerable fixture.
+### Performance measurements from the backend run
 
-### Performance measurements from the same backend run
-
-The performance suite recorded 20 samples for each of nine read APIs against 200 local fixture records. Full p50/p95/min/max values are recorded in [PERFORMANCE-AND-USABILITY-ACCEPTANCE.md](PERFORMANCE-AND-USABILITY-ACCEPTANCE.md) and [QUALITY-METRICS-REPORT.md](QUALITY-METRICS-REPORT.md). The slowest observed API p95 was Purchase Orders at 99 ms on the GitHub-hosted runner. This is not target-Windows hardware or frontend interaction evidence.
+The performance suite recorded 20 samples for each of nine read APIs against a deterministic local fixture of 200 records per relevant entity. API p95 values: product list 25 ms, product search 9 ms, low-stock 5 ms, dashboard 7 ms, school list 6 ms, supplier list 5 ms, purchase-order list 99 ms, sales report 17 ms and inventory report 9 ms. Full p50/p95/min/max values are in [PERFORMANCE-AND-USABILITY-ACCEPTANCE.md](PERFORMANCE-AND-USABILITY-ACCEPTANCE.md) and [QUALITY-METRICS-REPORT.md](QUALITY-METRICS-REPORT.md). These are GitHub-hosted runner API timings, not target Windows or frontend navigation acceptance.
 
 ### Windows package
 
-Artifact `bookstore-management-system-windows` was uploaded by [Windows Desktop CI #46167250104](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46167250104). Artifact ID: `15271234908`, size approximately 204 MB, SHA-256 `8ddc5151357ff3b8ef07d69eb88e6f7a51228a096744398d9d5f7a8de9bbb862`. The CI build is successful; physical clean-PC, upgrade/uninstall, offline, printer and data-persistence acceptance remain unperformed.
+Artifact `bookstore-management-system-windows` was uploaded by [Windows Desktop CI #46169832116](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832116). Artifact ID: `15273087420`, size approximately 204 MB, SHA-256 `657fbe94ecfbea5ead9159ff006448bb22a38acf295c2d6a42c2041b82023ef9`. The installer build passed, but no physical clean-PC, upgrade/uninstall, offline, printer or user-data persistence test is claimed.
 
 ## 1. Historical CI evidence
 
