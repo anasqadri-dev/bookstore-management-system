@@ -6,12 +6,14 @@ on:
     paths:
       - "backend-bookstore-management-system/**"
       - ".github/workflows/backend-ci.yml"
+      - "docs/**"
       - ".github/maven-settings.xml"
   push:
     branches: [develop]
     paths:
       - "backend-bookstore-management-system/**"
       - ".github/workflows/backend-ci.yml"
+      - "docs/**"
   schedule:
     - cron: "47 4 * * 1"
   workflow_dispatch:
