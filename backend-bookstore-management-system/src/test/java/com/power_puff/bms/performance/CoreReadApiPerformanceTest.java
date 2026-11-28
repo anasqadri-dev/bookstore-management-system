@@ -26,7 +26,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.web.context.WebApplicationContext;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -81,7 +80,6 @@ class CoreReadApiPerformanceTest {
     @Autowired
     private UserRepository userRepository;
 
-    private MockMvc mockMvc;
     private Long userId;
     private String suffix;
     private LocalDate reportDate;
