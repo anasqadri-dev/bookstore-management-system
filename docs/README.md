@@ -7,8 +7,8 @@ This folder contains the instructor-facing documents and supporting SQE records 
 | No. | Deliverable | Repository document(s) | Format | Evidence status |
 |---:|---|---|---|---|
 | 1 | Project Proposal | [Project Proposal.pdf](Project%20Proposal.pdf) | PDF | Original proposal retained; confirm actual schedule and contributions |
-| 2 | SRS | [SRS PDF](requirements/Bookstore-Management-System-SRS.pdf), [Functional Requirements Register](requirements/FUNCTIONAL-REQUIREMENTS-REGISTER.md), [Actor Traceability Review](requirements/USE-CASE-ACTOR-TRACEABILITY.md) | PDF + MD | SRS supplied; actor-diagram correction/review remains open |
-| 3 | SDS and GitHub Repository | [SDS PDF](design/Bookstore-Management-System-SDS.pdf), [Implementation Alignment](design/IMPLEMENTATION-ALIGNMENT.md), [Screen/Architecture Alignment](design/SCREEN-AND-ARCHITECTURE-ALIGNMENT.md) | PDF + MD + source | Source and supplements present; canonical SDS diagram/screen update remains |
+| 2 | SRS | [SRS PDF](requirements/Bookstore-Management-System-SRS.pdf), [Functional Requirements Register](requirements/FUNCTIONAL-REQUIREMENTS-REGISTER.md), [Actor Traceability Review](requirements/USE-CASE-ACTOR-TRACEABILITY.md), [Corrected Use-Case Diagram Source](requirements/USE-CASE-ACTOR-DIAGRAM.mmd) | PDF + MD | SRS supplied; actor-diagram correction/review remains open |
+| 3 | SDS and GitHub Repository | [SDS PDF](design/Bookstore-Management-System-SDS.pdf), [Implementation Alignment](design/IMPLEMENTATION-ALIGNMENT.md), [Screen/Architecture Alignment](design/SCREEN-AND-ARCHITECTURE-ALIGNMENT.md), [Implemented Architecture Diagram Source](design/IMPLEMENTED-SYSTEM-ARCHITECTURE.mmd) | PDF + MD + source | Source and supplements present; canonical SDS diagram/screen update remains |
 | 4 | SQA Plan | [SQA Plan](sqa/SOFTWARE-QUALITY-ASSURANCE-PLAN.md), [Review Checklist](sqa/CODE-REVIEW-CHECKLIST.md) | MD | Markdown working copy prepared from submitted SQA Plan; team review/sign-off pending |
 | 5 | Test Plan and Test Cases | [Test Plan](testing/TEST-PLAN.md), [Test Cases](testing/TEST-CASES.md), [RTM](testing/REQUIREMENTS-TRACEABILITY-MATRIX.md), [BVA/EP Analysis](testing/BVA-EP-ANALYSIS.md) | MD | Test design documented; execution must be recorded separately |
 | 6 | Test Execution and Defect Report | [Execution/Defect Report](testing/TEST-EXECUTION-AND-DEFECT-REPORT.md), [Triage Log](testing/DEFECT-TRIAGE-LOG.md), [Coverage Notes](testing/COVERAGE-NOTES.md) | MD + evidence | CI evidence recorded where observed; manual acceptance incomplete |
@@ -20,7 +20,7 @@ This folder contains the instructor-facing documents and supporting SQE records 
 
 - [Instructor Requirements PDF](SQE%20Project%20Requirements%20Description.pdf)
 - [Receipt Printing Workflow](RECEIPT-PRINTING.md)
-- [Dependency Security Policy](DEPENDENCY-SECURITY.md)
+- [Dependency Security Policy](DEPENDENCY-SECURITY.md) (Trivy Maven scan, npm audit and controlled scanner-policy test)
 - [Performance and Usability Protocol](testing/PERFORMANCE-AND-USABILITY-ACCEPTANCE.md)
 - Backend API Contract: ../backend-bookstore-management-system/docs/API-CONTRACT.md
 - Database Backup/Restore Guide: ../backend-bookstore-management-system/docs/DATABASE-BACKUP-RESTORE.md
