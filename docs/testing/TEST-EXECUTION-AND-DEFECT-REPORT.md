@@ -6,8 +6,8 @@
 
 | Stream | Workflow / commit | Observed status | What it establishes |
 |---|---|---|---|
-| Frontend CI for release PR #384 | [Run 46160960886](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46160960886), commit fff7412a4b3e1fd52170adf5a5e099afafb67c49 (see note below) | Success | Configured frontend tests, lint and production build completed for the release candidate |
-| Windows Desktop CI for release PR #384 | [Run 46160960758](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46160960758), commit fff7412a4b3e1fd52170adf5a5e099afafb67c49 (see note below) | Success | Backend Maven tests, Next standalone build, bundled Java runtime, Electron dependency audit/runtime tests, NSIS installer build and artifact upload completed; clean-machine testing remains separate |
+| Frontend CI for release PR #384 | [Run 46160960886](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46160960886), commit fff7412a4b3e1fd52170adf5a5e099afafb67c49 | Success | Configured frontend tests, lint and production build completed for the release candidate |
+| Windows Desktop CI for release PR #384 | [Run 46160960758](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46160960758), commit fff7412a4b3e1fd52170adf5a5e099afafb67c49 | Success | Backend Maven tests, Next standalone build, bundled Java runtime, Electron dependency audit/runtime tests, NSIS installer build and artifact upload completed; clean-machine testing remains separate |
 | Earlier Frontend CI | [Run 46159632038](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46159632038), commit 15e0f5937187acaee2958d4e1085617587a1c844 | Success | Earlier frontend pipeline passed after PR #381 |
 | Frontend CI for PR #381 head | [Run 43624827249](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/43624827249), head 358d65c6b1253ae2a5d9f3c6e621a2bfbb321aab | Success | Frontend workflow passed for the PR head |
 | Windows Desktop CI for PR #381 head | [Run 43624827235](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/43624827235), same PR head | Success | Desktop CI passed for PR head; does not prove physical printer/offline acceptance |
@@ -21,11 +21,11 @@ After PR #380 merged, Dependency Security Audit push run [46160008960](https://g
 | Case / suite | Commit | Date | Tester | Outcome | Evidence | Defect |
 |---|---|---|---|---|---|---|
 | TC-01–TC-50 | | | | Not run until individually recorded | | |
-| Backend Maven tests | | | | Current run pending | | |
-| Frontend Node tests | | | | See CI run above; update from final run | | |
-| Frontend UI tests | | | | See CI run above; update from final run | | |
-| Frontend lint/build | | | | See CI run above; update from final run | | |
-| Electron runtime tests | | | | Verify latest Desktop CI | | |
+| Backend Maven tests | fff7412a4b3e1fd52170adf5a5e099afafb67c49 | 2026-11-28 | GitHub Actions | Pass | Windows Desktop CI #46160960758 (`mvnw clean package`) | |
+| Frontend Node tests | fff7412a4b3e1fd52170adf5a5e099afafb67c49 | 2026-11-28 | GitHub Actions | Pass | Frontend CI #46160960886 (`npm test`) | |
+| Frontend UI tests | fff7412a4b3e1fd52170adf5a5e099afafb67c49 | 2026-11-28 | GitHub Actions | Pass | Frontend CI #46160960886 (`npm run test:ui`) | |
+| Frontend lint/build | fff7412a4b3e1fd52170adf5a5e099afafb67c49 | 2026-11-28 | GitHub Actions | Pass | Frontend CI #46160960886 (`npm run lint`, `npm run build`) | |
+| Electron runtime tests | fff7412a4b3e1fd52170adf5a5e099afafb67c49 | 2026-11-28 | GitHub Actions | Pass | Windows Desktop CI #46160960758 (`npm test` in `desktop/`) | |
 | Clean Windows installer | | | | Not run / evidence needed | | |
 | Offline core workflow | | | | Not run / evidence needed | | |
 | Physical printer | | | | Not run / target printer needed | | |
