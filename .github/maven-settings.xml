@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://maven.apache.org/SETTINGS/1.2.0 https://maven.apache.org/xsd/settings-1.2.0.xsd">
+    <!--
+      CI-only mirror for Maven Central. Sonatype has introduced aggregate
+      consumption limits that can return HTTP 429 from shared GitHub runner
+      egress IPs. Google Cloud documents this mirror as an alternative Central
+      endpoint; the local app/runtime still uses no external repository.
+    -->
+    <mirrors>
+        <mirror>
+            <id>google-maven-central</id>
+            <name>Google Cloud Storage mirror of Maven Central</name>
+            <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+            <mirrorOf>central</mirrorOf>
+        </mirror>
+    </mirrors>
+</settings>

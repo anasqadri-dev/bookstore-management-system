@@ -6,13 +6,13 @@
 **Team:** Muhammad Anas Qadri, Isra Memon, Muhammad Waleed  
 **Project:** Bookstore Management System for Qadri Book Store, Shahi Bazaar, Rohri
 
-**Status:** consolidation draft. Complete sections marked “to be completed” after final acceptance testing. No unperformed test or unsupported metric is claimed here.
+**Status:** implementation and CI evidence consolidated on the release-candidate branch. Manual shop-PC acceptance, canonical SRS/SDS PDF revisions and independent team sign-off remain outstanding. No unperformed test or unsupported metric is claimed here.
 
 ## 1. Executive summary
 
 The project is a local-first, single-store Bookstore Management System to reduce manual inventory, sales, school-order and supplier workflows. The approved proposal and SRS specify a Windows desktop application with Admin and Staff access, local SQLite data, cash POS, inventory, school bulk orders/quotations, supplier purchases, reports, backup/restore and receipt/report printing.
 
-The repository contains a Spring Boot REST backend, Next.js/TypeScript frontend, Electron desktop runtime and Windows installer workflow. Backend, frontend and Electron test suites are present. Release status remains subject to manual target-machine acceptance described below.
+The repository contains a Spring Boot REST backend, Next.js/TypeScript frontend, Electron desktop runtime and Windows installer workflow. On PR #385 commit `09a52e83447ff81d9ecb8c7457b59d92ff86da9e`, Backend CI, Frontend CI, Dependency Security Audit and Windows Desktop CI all passed. The backend scan analyzed 86 Maven packages and reported 0 vulnerabilities; the controlled Log4Shell fixture test correctly detected CVE-2021-44228 and returned non-zero. The Windows run created and uploaded the NSIS installer (artifact SHA-256 `657fbe94ecfbea5ead9159ff006448bb22a38acf295c2d6a42c2041b82023ef9`). Release status remains subject to manual target-machine acceptance described below.
 
 ## 2. Problem and objectives
 
@@ -52,16 +52,16 @@ Insert reviewed architecture diagram, ER diagram, screen list and UI prototype s
 
 ## 5. Implementation summary
 
-| Module | Delivered behavior | Evidence / commit / screenshot |
+| Module | Delivered behavior | Evidence / source |
 |---|---|---|
-| Authentication and roles | Admin/Staff sign-in, first Admin setup, session/logout | To be completed |
-| Inventory | Product search, stock, low stock and product maintenance | To be completed |
-| POS/receipts | Cash checkout, stock update, saved receipt | To be completed |
-| School orders | School registration, orders, quotation/status | To be completed |
-| Suppliers/purchasing | Supplier records, purchase orders, goods received | To be completed |
-| Reports | Sales and inventory reports | To be completed |
-| Administration | Staff account management and backup/restore | To be completed |
-| Desktop | Electron process lifecycle, local services, packaging | To be completed |
+| Authentication and roles | Admin/Staff sign-in, first Admin setup, backend session/logout and server-side role authorization | `frontend/src/components/Login.tsx`, `AdminSetup.tsx`, `frontend/src/lib/permissions.mjs`, backend `user/` and security packages |
+| Inventory | Product search, stock, low stock and Admin product maintenance | `frontend/src/components/BooksInventory.tsx`, backend `product/controller`, `product/service`, `product/repository` |
+| POS/receipts | Cash checkout, stock update, persisted receipt retrieval, print and reprint workflow | `frontend/src/components/SalesPOS.tsx`, `SalesHistory.tsx`, backend `sale/`, desktop print IPC |
+| School orders | School registration, order creation and quotation/status workflow | `frontend/src/components/SchoolOrders.tsx`, backend `school/` and `schoolorder/` |
+| Suppliers/purchasing | Supplier records, purchase orders and goods-received workflow | `frontend/src/components/Suppliers.tsx`, `PurchaseOrders.tsx`, backend `supplier/` and `purchase/` |
+| Reports | Sales and inventory reports | `frontend/src/components/Reports.tsx`, backend `report/` |
+| Administration | Staff account management and database backup/restore | `frontend/src/components/Settings.tsx`, backend `user/` and `backup/`, desktop backup IPC |
+| Desktop | Electron process lifecycle, local services, bundled Java runtime and NSIS packaging | `desktop/main.cjs`, `preload.cjs`, `.github/workflows/desktop-windows.yml`; Windows Desktop CI #46170831992 |
 
 ## 6. Quality assurance
 
@@ -73,12 +73,12 @@ Reference [Test Plan](testing/TEST-PLAN.md), [Test Cases](testing/TEST-CASES.md)
 
 | Test level | Evidence | Final result |
 |---|---|---|
-| Unit | JUnit/Mockito, Node and Electron helper suites | To be completed from final run |
-| Integration | Spring/SQLite/API/session tests | To be completed from final run |
-| System | Full Admin and Staff workflows | To be completed |
-| UAT | First-time Staff task and user feedback | To be completed |
-| Regression | Re-run impacted tests after fixes | To be completed |
-| Release acceptance | Windows clean install, offline, backup/restore, printer, scaling, upgrade/uninstall | To be completed |
+| Unit | JUnit/Mockito, Node and Electron helper suites | Backend CI and Frontend CI passed on PR #385 code revision |
+| Integration | Spring/SQLite/API/session tests and receipt-flow component integration | Backend CI and Frontend CI passed; CI does not prove a shop-PC workflow |
+| System | Full Admin and Staff workflows | Not yet executed end-to-end on the target Windows installation |
+| UAT | First-time Staff task and user feedback | Not run; representative first-time participant needed |
+| Regression | Receipt persistence/printing/cancellation, responsive shell and backend API performance tests | Automated suites passed on PR #385 code revision |
+| Release acceptance | Windows clean install, offline, backup/restore, printer, scaling, upgrade/uninstall | Not run on a clean shop PC; remains open |
 
 Attach CI URLs, terminal outputs, anonymized observation sheets and screenshots. Keep blocked/not-run items visible.
 
@@ -86,11 +86,11 @@ Attach CI URLs, terminal outputs, anonymized observation sheets and screenshots.
 
 Use the [Execution and Defect Report](testing/TEST-EXECUTION-AND-DEFECT-REPORT.md) and [Triage Log](testing/DEFECT-TRIAGE-LOG.md). For each confirmed defect include reproduction, expected/actual behavior, severity, priority, fix PR/commit and retest case.
 
-Open acceptance work at report preparation: offline clean-machine testing (#169), SDS alignment (#300), clerk usability (#297), performance (#296), SRS actor diagram correction (#293), printer testing (#291), responsive/scaling validation (#237), successful Maven vulnerability scan after NVD feed recovery (#302).
+Open acceptance work after this code/documentation pass: offline clean-machine testing (#169), canonical SDS PDF update and second-member review (#300), first-time-clerk usability (#297), target-PC/frontend performance (#296), canonical SRS PDF update and second-member review (#293), physical thermal-printer acceptance (#291), actual Windows scaling/narrow-window validation (#237), and peer sign-off of the SQA/PR review requirement. Dependency scanning is implemented and passed the latest report checks (86 packages, 0 findings); issue #302 can be closed after PR #385 merges.
 
 ## 9. Quality metrics
 
-Populate from [Quality Metrics Report](testing/QUALITY-METRICS-REPORT.md): pass rate, executed requirement coverage, retest effectiveness and optional defect density only if code size is measured consistently. Include formulas, denominators, sample sizes, release commit and raw evidence.
+The latest backend CI performance run [#46170832030](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030) recorded 20 samples per read endpoint against a deterministic 200-record local fixture. Observed backend API p95 values: product list 23 ms, product search 5 ms, low-stock 3 ms, dashboard 5 ms, schools 4 ms, suppliers 4 ms, purchase orders 77 ms, sales report 7 ms, inventory report 11 ms. These were measured on a GitHub-hosted runner and are not target-PC or frontend navigation measurements. Test pass rate and executed requirements coverage are not calculated because all 50 designed test cases have not yet been individually executed. See [Quality Metrics Report](testing/QUALITY-METRICS-REPORT.md) for denominators and evidence.
 
 ## 10. Final release acceptance
 

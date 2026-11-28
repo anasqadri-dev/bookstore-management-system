@@ -2,7 +2,31 @@
 
 **Reporting rule:** This separates verified CI workflow observations from manual acceptance. It does not claim that all 50 test cases have run.
 
-## 1. Latest known CI evidence
+## 0. Latest PR #385 verification — 2026-11-28
+
+**Validated commit:** `09a52e83447ff81d9ecb8c7457b59d92ff86da9e`  
+**PR:** [#385](https://github.com/anasqadri-dev/bookstore-management-system/pull/385)
+
+| Stream | Run | Result | What actually passed |
+|---|---|---|---|
+| Backend CI | [46169832079](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079) | Pass | Maven tests/package; Trivy mirror-backed Maven dependency scan; report package validation and artifact upload |
+| Frontend CI | [46169831982](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169831982) | Pass | Frontend unit/contract tests, receipt-print component tests including cancel/failure, responsive-shell regression, UI/session tests, ESLint and production build |
+| Dependency Security Audit | [46169832043](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832043) | Pass | npm HIGH/CRITICAL audit and controlled Log4Shell scanner-policy test |
+| Windows Desktop CI | [46169832116](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832116) | Pass | Standalone frontend, Maven backend package/tests, bundled Java runtime, Electron dependency audit, desktop process/security tests, NSIS installer build and upload |
+
+### Dependency security result
+
+The application Trivy scan analyzed **86 Maven packages** and reported **0 vulnerabilities** in the final documentation-head run #46170832030. The workflow verified a non-empty package list and uploaded the JSON report (artifact ID `15273232977`, 5,571 bytes). The controlled Log4Shell fixture scan passed in run #46170832002 after resolving the fixture through the configured Maven mirror; it detected CVE-2021-44228 and returned non-zero as expected. npm audit also passed. This is evidence for the dependencies and vulnerability database available during that run, not a guarantee against future disclosures.
+
+### Performance measurements from the backend run
+
+The performance suite in backend run #46170832030 recorded 20 samples for each of nine read APIs against a deterministic local fixture of 200 records per relevant entity. API p95 values: product list 23 ms, product search 5 ms, low-stock 3 ms, dashboard 5 ms, school list 4 ms, supplier list 4 ms, purchase-order list 77 ms, sales report 7 ms and inventory report 11 ms. Full p50/p95/min/max values are in [PERFORMANCE-AND-USABILITY-ACCEPTANCE.md](PERFORMANCE-AND-USABILITY-ACCEPTANCE.md) and [QUALITY-METRICS-REPORT.md](QUALITY-METRICS-REPORT.md). These are GitHub-hosted runner API timings, not target Windows or frontend navigation acceptance.
+
+### Windows package
+
+Artifact `bookstore-management-system-windows` was uploaded by [Windows Desktop CI #46170831992](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170831992). Artifact ID: `15273707681`, size approximately 204 MB, SHA-256 `a8ddab71cc4d99a91567b355c5125f4690a64e5e362131f8ebc21403d4a6fca1`. The installer build passed, but no physical clean-PC, upgrade/uninstall, offline, printer or user-data persistence test is claimed.
+
+## 1. Historical CI evidence
 
 | Stream | Workflow / commit | Observed status | What it establishes |
 |---|---|---|---|
@@ -69,5 +93,5 @@ Priority is scheduling, separate from severity.
 - Actual printer selection/output needs the bookstore printer.
 - Performance needs the specified low-spec target hardware; CI runner timing is not equivalent.
 - First-time-clerk usability requires a real anonymized participant.
-- NVD HTTP 524 means the Maven scan is incomplete, not a clean security result.
+- Current Trivy/ npm scans passed on the recorded CI revision; future scheduled scans are still required as vulnerability databases change.
 - Sales History and separate Purchase Orders navigation require formal scope/SDS alignment.

@@ -7,14 +7,24 @@ on:
       - "frontend/package.json"
       - "frontend/package-lock.json"
       - "backend-bookstore-management-system/pom.xml"
+      - "backend-bookstore-management-system/**"
+      - "backend-ci.yml"
+      - ".github/workflows/backend-ci.yml"
       - ".github/workflows/dependency-security.yml"
+      - ".github/maven-settings.xml"
+      - "docs/DEPENDENCY-SECURITY.md"
+      - "security/test-fixtures/vulnerable-maven/**"
   push:
     branches: [develop]
     paths:
       - "frontend/package.json"
       - "frontend/package-lock.json"
       - "backend-bookstore-management-system/pom.xml"
+      - "backend-bookstore-management-system/**"
+      - ".github/workflows/backend-ci.yml"
       - ".github/workflows/dependency-security.yml"
+      - ".github/maven-settings.xml"
+      - "security/test-fixtures/vulnerable-maven/**"
   schedule:
     - cron: "17 4 * * 1"
   workflow_dispatch:
@@ -23,45 +33,15 @@ permissions:
   contents: read
 
 jobs:
-  detect-changes:
-    name: Detect Maven dependency manifest changes
-    runs-on: ubuntu-latest
-    outputs:
-      backend_pom: ${{ steps.filter.outputs.backend_pom }}
-    steps:
-      - uses: actions/checkout@v5
-        with:
-          fetch-depth: 0
-      - id: filter
-        shell: bash
-        run: |
-          changed=false
-          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            git fetch --no-tags origin "$GITHUB_BASE_REF"
-            if git diff --name-only "FETCH_HEAD...HEAD" | grep -Eq "^(backend-bookstore-management-system/pom.xml|.github/workflows/dependency-security.yml)$"; then
-              changed=true
-            fi
-          elif [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            before_sha="$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")"
-            if [ -z "$before_sha" ] || [ "$before_sha" = "0000000000000000000000000000000000000000" ]; then
-              changed=true
-            elif git diff --name-only "$before_sha" "$GITHUB_SHA" | grep -Eq "^(backend-bookstore-management-system/pom.xml|.github/workflows/dependency-security.yml)$"; then
-              changed=true
-            fi
-          else
-            changed=true
-          fi
-          echo "backend_pom=$changed" >> "$GITHUB_OUTPUT"
-
   npm-audit:
     name: npm high/critical dependency audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -69,45 +49,55 @@ jobs:
       - name: Audit locked direct and transitive dependencies
         run: npm audit --package-lock-only --audit-level=high
 
-  maven-audit:
-    name: Maven dependency vulnerability audit
-    needs: detect-changes
-    if: needs.detect-changes.outputs.backend_pom == 'true'
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: backend-bookstore-management-system
+  scanner-policy-test:
+    name: Verify high-severity dependency findings fail the scan
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+      - name: Set up Java for the vulnerable Maven fixture
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "25"
           cache: maven
-          cache-dependency-path: backend-bookstore-management-system/pom.xml
-      - name: Restore OWASP Dependency-Check database cache
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/dependency-check
-          key: dependency-check-${{ runner.os }}-${{ hashFiles('backend-bookstore-management-system/pom.xml') }}
-          restore-keys: |
-            dependency-check-${{ runner.os }}-
-      - name: Check backend dependencies for CVSS 7+ vulnerabilities
-        env:
-          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
+          cache-dependency-path: security/test-fixtures/vulnerable-maven/pom.xml
+      - name: Make the Maven wrapper executable
+        working-directory: backend-bookstore-management-system
+        run: chmod +x mvnw
+      - name: Resolve the vulnerable fixture through the configured Maven mirror
+        working-directory: backend-bookstore-management-system
+        shell: bash
         run: |
-          delay=6000
-          args=(-B org.owasp:dependency-check-maven:12.1.8:check -DfailBuildOnCVSS=7 -Dformats=HTML,JSON -DnvdMaxRetryCount=20 -DdataDirectory="$HOME/.cache/dependency-check")
-          if [ -n "$NVD_API_KEY" ]; then
-            delay=600
-            args+=("-DnvdApiKey=$NVD_API_KEY")
-          fi
-          args+=("-DnvdApiDelay=$delay" "-DnvdValidForHours=24")
-          bash ./mvnw "${args[@]}"
-      - name: Upload vulnerability report
-        if: always()
-        uses: actions/upload-artifact@v4
+          mkdir -p "$HOME/.m2"
+          cp ../.github/maven-settings.xml "$HOME/.m2/settings.xml"
+          ./mvnw -s ../.github/maven-settings.xml -B -f ../security/test-fixtures/vulnerable-maven/pom.xml dependency:resolve
+      - name: Scan the isolated Log4Shell fixture (failure expected)
+        id: expected-vulnerability-scan
+        continue-on-error: true
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
-          name: backend-dependency-check
-          path: backend-bookstore-management-system/target/dependency-check-report.*
-          if-no-files-found: ignore
+          version: v0.76.2
+          scan-type: fs
+          scan-ref: ./security/test-fixtures/vulnerable-maven
+          scanners: vuln
+          vuln-type: library
+          severity: HIGH,CRITICAL
+          ignore-unfixed: false
+          exit-code: '1'
+          format: json
+          output: trivy-fixture-report.json
+          hide-progress: true
+      - name: Assert the scanner reports CVE-2021-44228 and exits non-zero
+        if: always()
+        env:
+          SCAN_OUTCOME: ${{ steps.expected-vulnerability-scan.outcome }}
+        run: |
+          if [ "$SCAN_OUTCOME" != "failure" ]; then
+            echo "Expected the controlled vulnerable fixture to fail the scan, got: $SCAN_OUTCOME"
+            exit 1
+          fi
+          if [ ! -s trivy-fixture-report.json ]; then
+            echo "Trivy did not produce a report; the policy test cannot be considered passed."
+            exit 1
+          fi
+          jq -e '.. | objects | select(.VulnerabilityID? == "CVE-2021-44228")' trivy-fixture-report.json >/dev/null

@@ -32,6 +32,42 @@ Use the packaged desktop app with internet disconnected. Use a clean, non-produc
 - Use the local loopback backend; no external internet or cloud services are part of the measurement.
 - Record failures, timeouts and loading-state duration. Do not discard slow samples without documenting the reason.
 
+### Automated CI sampling
+
+The backend test `CoreReadApiPerformanceTest.samplesAllCoreReadEndpointsAgainstTwoHundredLocalRecords` seeds 200 products, schools, suppliers, purchase orders and sales in the local test database. It collects 20 successful response samples for:
+
+- Product listing and SKU search
+- Low-stock products
+- Dashboard summary
+- School list
+- Supplier list
+- Purchase-order list
+- Sales report
+- Inventory report
+
+The test emits `CORE_READ_PERF` log lines with p50, p95, minimum and maximum response time. It does not fail solely because a shared GitHub runner is slow. These are repeatable CI regression measurements, not the final low-spec Windows acceptance result. The target machine's p95 values must still be recorded in the result table below.
+
+### Latest automated CI observations
+
+**Backend CI run:** [46170832030](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030)  
+**Commit:** `948b75352d4f601a44d47712f49042dbf85ec9f8`  
+**Dataset:** 200 seeded records per relevant entity; 20 samples per endpoint.  
+**Machine:** GitHub-hosted Ubuntu runner (not the target Windows shop PC).
+
+| Endpoint | Samples | p50 (ms) | p95 (ms) | Min (ms) | Max (ms) |
+|---|---:|---:|---:|---:|---:|
+| Product listing | 20 | 7 | 23 | 5 | 39 |
+| Product search | 20 | 4 | 5 | 3 | 24 |
+| Low-stock products | 20 | 2 | 3 | 2 | 4 |
+| Dashboard summary | 20 | 3 | 5 | 2 | 27 |
+| School list | 20 | 3 | 4 | 3 | 11 |
+| Supplier list | 20 | 3 | 4 | 2 | 7 |
+| Purchase-order list | 20 | 38 | 77 | 25 | 79 |
+| Sales report | 20 | 5 | 7 | 4 | 26 |
+| Inventory report | 20 | 9 | 11 | 4 | 11 |
+
+**Interpretation:** all nine measured backend API p95 values are below the SRS 3,000 ms threshold on the CI runner. These values do not establish performance on the minimum supported Windows machine, and they do not include frontend time-to-usable navigation/action measurements. Use them as an automated regression baseline only. Issue #296 remains open until target-PC and frontend action measurements are completed.
+
 ### Required API paths
 
 Use an authenticated Admin session for Admin-only endpoints and a Staff session for shared read paths. Confirm the endpoint response is successful and its payload contains the expected data before recording latency.

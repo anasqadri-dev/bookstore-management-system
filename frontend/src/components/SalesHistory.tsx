@@ -75,7 +75,10 @@ export default function SalesHistory() {
         setPrintError("");
         try {
             if (window.bmsDesktop?.isDesktop) {
-                await window.bmsDesktop.printReceipt();
+                const printed = await window.bmsDesktop.printReceipt();
+                if (!printed) {
+                    throw new Error("Printing was canceled or did not complete.");
+                }
             } else {
                 window.print();
             }

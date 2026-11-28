@@ -55,7 +55,16 @@ Do not divide open GitHub issue count by repository size or guessed LOC.
 
 | Metric | SRS target | Actual result | Hardware/dataset | Evidence |
 |---|---|---|---|---|
-| Interactive response p95 | ≤3,000 ms | Not measured here | Target Windows PC needed | See PERFORMANCE-AND-USABILITY-ACCEPTANCE.md |
+| Backend API p95 — product list | ≤3,000 ms | 23 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — product search | ≤3,000 ms | 5 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — low-stock products | ≤3,000 ms | 3 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — dashboard | ≤3,000 ms | 5 ms | GitHub-hosted Ubuntu runner; local 200-record fixture; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — schools | ≤3,000 ms | 4 ms | GitHub-hosted Ubuntu runner; 200 seeded schools; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — suppliers | ≤3,000 ms | 4 ms | GitHub-hosted Ubuntu runner; 200 seeded suppliers; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — purchase orders | ≤3,000 ms | 77 ms | GitHub-hosted Ubuntu runner; 200 seeded purchase orders; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — sales report | ≤3,000 ms | 7 ms | GitHub-hosted Ubuntu runner; 200 seeded sales; 20 samples | Backend CI #46170832030 |
+| Backend API p95 — inventory report | ≤3,000 ms | 11 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Frontend navigation/action p95 | ≤3,000 ms | Not measured | Target Windows PC needed | See PERFORMANCE-AND-USABILITY-ACCEPTANCE.md |
 | Sale-to-receipt | ≤5,000 ms | Not measured here | Target Windows PC needed | TC-40 |
 | 200 sales/day | 200 transactions without errors | Not measured here | Defined fixture/local DB | TC-41 |
 
