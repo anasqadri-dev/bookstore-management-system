@@ -61,6 +61,9 @@ jobs:
           java-version: "25"
           cache: maven
           cache-dependency-path: security/test-fixtures/vulnerable-maven/pom.xml
+      - name: Make the Maven wrapper executable
+        working-directory: backend-bookstore-management-system
+        run: chmod +x mvnw
       - name: Resolve the vulnerable fixture through the configured Maven mirror
         working-directory: backend-bookstore-management-system
         shell: bash
