@@ -74,6 +74,7 @@ jobs:
           vulnerability_count="$(jq '[.Results[]?.Vulnerabilities[]?] | length' "$report")"
           blocking_count="$(jq '[.Results[]?.Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL")] | length' "$report")"
           echo "TRIVY_SUMMARY packages=$package_count vulnerabilities=$vulnerability_count high_critical=$blocking_count"
+          jq -r '.Results[]?.Vulnerabilities[]? | "TRIVY_FINDING severity=\(.Severity) id=\(.VulnerabilityID) package=\(.PkgName) installed=\(.InstalledVersion) fixed=\(.FixedVersion // "none")"' "$report"
           if [ "$package_count" -le 0 ]; then
             echo "Trivy produced no package records; the backend dependency scan is incomplete."
             exit 1
