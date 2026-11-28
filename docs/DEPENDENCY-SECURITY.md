@@ -12,7 +12,8 @@ The workflows run on relevant pull requests and pushes, weekly on Monday, and ma
 
 ## Severity and failure policy
 
-- **Blocking threshold:** HIGH and CRITICAL dependency vulnerabilities.
+- **Blocking threshold:** HIGH and CRITICAL dependency vulnerabilities fail Backend CI.
+- **LOW/MEDIUM findings:** are retained in the report artifact and must be triaged and assigned for remediation according to exposure and availability of fixed versions.
 - **Unfixed findings:** are not ignored automatically. A finding is reviewed and either fixed or documented as a formally approved exception.
 - **Scanner failure:** an unavailable vulnerability database, missing report, failed package build or incomplete scan is not a clean result.
 - **Policy regression:** the isolated Log4Shell fixture must produce a report containing CVE-2021-44228 and a non-zero scan result. The policy-test job fails if it does not.
@@ -42,6 +43,6 @@ References: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/cover
 
 ## Current evidence status
 
-- Frontend npm audit: passed in the first PR validation run.
+- Frontend npm audit: passed on PR #385 validation commit `160836ae8ea6498c241c724b5c17ce12f2cf451d`.
 - Trivy policy test: passed; the controlled fixture produced CVE-2021-44228 and a non-zero scan result.
-- Actual backend scan: the initial POM scan was blocked by Maven Central HTTP 429, while an early JAR attempt returned a metadata-only report. The current implementation scans the Maven POM after Maven packaging using the populated local repository and verifies that the report contains package records. The latest Backend CI run and resulting report must be checked before marking #302 complete.
+- Actual backend scan: Backend CI run #46167250074 passed Maven packaging, offline POM scan, non-empty package-record assertion and report upload. The current workflow change retains all severity levels and explicitly blocks HIGH/CRITICAL findings while exposing counts in CI logs. Re-check the latest run after the workflow update before closing #302.
