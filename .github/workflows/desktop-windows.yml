@@ -63,7 +63,7 @@ jobs:
         working-directory: frontend
 
       - name: Build and test Spring Boot backend
-        run: .\\mvnw.cmd -B clean package
+        run: .\\mvnw.cmd -s ..\\.github\\maven-settings.xml -B clean package
         working-directory: backend-bookstore-management-system
 
       - name: Create bundled Java runtime
