@@ -2,7 +2,7 @@
 
 A local-first bookstore management project for Qadri Book Store, Shahi Bazaar, Rohri. Developed for **Software Quality Engineering (CS304)** at Sukkur IBA University, Fall 2026.
 
-> **Current status:** Active development. The Spring Boot backend and Next.js frontend are implemented, and the core dashboard, inventory, POS, school-order, supplier/purchasing, reports, and account-administration screens are connected to the local API. The Electron main/preload runtime and Windows packaging workflow are now scaffolded; the installer and clean-machine acceptance tests are still pending. Do not use this project for live store transactions until the remaining verification work is complete.
+> **Current status:** Active development. The Spring Boot backend and Next.js frontend are implemented, and the core dashboard, inventory, POS, school-order, supplier/purchasing, reports, and account-administration screens are connected to the local API. The Electron main/preload runtime is implemented and GitHub Actions has built/uploaded the Windows NSIS installer; clean-machine Windows acceptance is still pending. Do not use this project for live store transactions until the remaining verification work is complete.
 
 ## What is in the repository?
 
@@ -12,7 +12,7 @@ A local-first bookstore management project for Qadri Book Store, Shahi Bazaar, R
 | Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 dashboard |
 | Database | Local SQLite file stored in the Windows user application-data directory by default |
 | Authentication | Backend session-based Admin/Staff login and authorization; first Admin is created through a one-time local setup screen |
-| Desktop packaging | Electron runtime and Windows NSIS build workflow are scaffolded; clean-machine installer validation remains in progress |
+| Desktop packaging | Electron runtime and Windows NSIS installer build run successfully in CI; manual clean-machine validation remains pending |
 | Frontend tests | Node.js built-in test runner via `npm test`; deterministic API/model/accessibility regression tests are present, while comprehensive React component tests remain in progress |
 | Backend tests | Maven Wrapper test suite |
 
@@ -84,6 +84,7 @@ The [frontend CI workflow](.github/workflows/frontend-ci.yml) runs `npm ci`, `np
 
 ## Documentation
 
+- [SQE documentation index and deliverable status](docs/README.md)
 - [Software Requirements Specification (SRS)](docs/requirements/Bookstore-Management-System-SRS.pdf)
 - [Software Design Specification (SDS)](docs/design/Bookstore-Management-System-SDS.pdf)
 - [Implementation alignment supplement](docs/design/IMPLEMENTATION-ALIGNMENT.md) — current screen map, role access, and implemented/planned architecture
