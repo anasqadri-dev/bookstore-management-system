@@ -5,8 +5,8 @@
 Two workflows cover the committed runtime dependency sets:
 
 - **Frontend:** `Dependency Security Audit` runs `npm audit --package-lock-only --audit-level=high` against the committed npm lockfile.
-- **Backend:** `Backend CI` runs the full Maven test/package lifecycle, then Trivy scans the produced Spring Boot executable JAR for Java-library vulnerabilities. The scan examines the already-resolved libraries packaged in the artifact, avoiding a second Maven Central dependency-resolution pass.
-- **Policy regression:** the dependency workflow scans an isolated, intentionally vulnerable Log4j fixture. It passes only when Trivy emits CVE-2021-44228 and returns a non-zero exit code.
+- **Backend:** `Backend CI` runs the full Maven test/package lifecycle, then Trivy scans the backend Maven dependency graph using the Maven Central mirror configured through `~/.m2/settings.xml`. The scan retains all severities in the JSON report, requires package records and blocks HIGH/CRITICAL findings.
+- **Policy regression:** the dependency workflow resolves an isolated, intentionally vulnerable Log4j fixture through the configured mirror and scans it. It passes only when Trivy emits CVE-2021-44228 and returns a non-zero exit code.
 
 The workflows run on relevant pull requests and pushes, weekly on Monday, and manually where configured. The backend audit is part of Backend CI, which is also scheduled, so it does not depend on POM file changes to run.
 
@@ -43,6 +43,11 @@ References: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/cover
 
 ## Current evidence status
 
-- Frontend npm audit: passed on PR #385 validation commit `160836ae8ea6498c241c724b5c17ce12f2cf451d`.
-- Trivy policy test: prior successful runs passed; the most recent run failed because the fixture's direct Maven Central lookup returned HTTP 429 and no report was produced. The fixture setup now pre-resolves the dependency through the mirror and shares `~/.m2/settings.xml` with Trivy; re-check the latest run before closing #302.
-- Actual backend scan: Backend CI run #46167250074 passed Maven packaging, offline POM scan and non-empty package-record assertion; however, Trivy documentation warns that offline mode can omit uncached transitive POMs. The current workflow change removes offline mode, supplies the Maven mirror through `~/.m2/settings.xml`, retains all severity levels and explicitly blocks HIGH/CRITICAL findings while exposing counts in CI logs. Re-check the latest run after the workflow update before closing #302.
+Final observed evidence on PR #385 commit `09a52e83447ff81d9ecb8c7457b59d92ff86da9e`:
+
+- Frontend npm HIGH/CRITICAL audit: passed in Dependency Security Audit run [#46169832043](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832043).
+- Controlled scanner-policy test: passed in run #46169832043. The fixture dependency was resolved through the Maven mirror; Trivy reported CVE-2021-44228 and returned non-zero as expected.
+- Backend Maven dependency scan: passed in Backend CI run [#46169832079](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079). Trivy analyzed 86 packages and reported 0 vulnerabilities; the package-record assertion passed and the report was uploaded (artifact ID `15272589800`).
+- CI uses read-only contents permissions and weekly schedules. The scanner uses CI network access only; the shipped application remains local/offline at runtime.
+
+The scan result supports completing issue #302 after PR #385 is merged. Continue scheduled scans because vulnerability databases change over time.
