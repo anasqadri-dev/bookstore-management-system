@@ -43,3 +43,7 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.bak
+
+# Desktop build artifacts and bundled local Java runtime
+desktop/runtime/
+desktop/release/

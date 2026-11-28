@@ -31,6 +31,10 @@
         "to": "frontend"
       },
       {
+        "from": "../frontend/.next/standalone/node_modules",
+        "to": "frontend/node_modules"
+      },
+      {
         "from": "../backend-bookstore-management-system/target/backend-bookstore-management-system-0.0.1-SNAPSHOT.jar",
         "to": "backend/backend-bookstore-management-system-0.0.1-SNAPSHOT.jar"
       },
@@ -43,7 +47,9 @@
       "target": [
         {
           "target": "nsis",
-          "arch": ["x64"]
+          "arch": [
+            "x64"
+          ]
         }
       ]
     },

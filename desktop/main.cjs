@@ -128,7 +128,9 @@ function startBackend() {
 }
 
 function startFrontend() {
-    const frontendRoot = runtimeResource("frontend");
+    const frontendRoot = app.isPackaged
+        ? runtimeResource("frontend")
+        : path.resolve(__dirname, "..", "frontend", ".next", "standalone");
     const serverPath = path.join(frontendRoot, "server.js");
     const env = {
         ...process.env,
