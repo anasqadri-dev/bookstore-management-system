@@ -52,6 +52,20 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+      - name: Set up Java for the vulnerable Maven fixture
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+          cache-dependency-path: security/test-fixtures/vulnerable-maven/pom.xml
+      - name: Resolve the vulnerable fixture through the configured Maven mirror
+        working-directory: backend-bookstore-management-system
+        shell: bash
+        run: |
+          mkdir -p "$HOME/.m2"
+          cp ../.github/maven-settings.xml "$HOME/.m2/settings.xml"
+          ./mvnw -s ../.github/maven-settings.xml -B -f ../security/test-fixtures/vulnerable-maven/pom.xml dependency:resolve
       - name: Scan the isolated Log4Shell fixture (failure expected)
         id: expected-vulnerability-scan
         continue-on-error: true
