@@ -2,18 +2,19 @@
 
 ## Automated checks
 
-The `Dependency Security Audit` workflow runs:
-- `npm audit --package-lock-only --audit-level=high` against the committed frontend lockfile.
-- Trivy filesystem vulnerability scanning against the backend Maven project, including `pom.xml` and its resolved Maven dependency graph.
-- A controlled scanner-policy test using an isolated, intentionally vulnerable Log4j fixture. The fixture is not part of the application build, runtime or installer.
+Two workflows cover the committed runtime dependency sets:
 
-Workflow triggers are dependency-manifest changes, pull requests that change the scanner workflow, a weekly schedule, and manual dispatch. The Maven scan is selected when the Maven manifest or workflow itself changes. npm audit runs for the workflow event.
+- **Frontend:** `Dependency Security Audit` runs `npm audit --package-lock-only --audit-level=high` against the committed npm lockfile.
+- **Backend:** `Backend CI` runs the full Maven test/package lifecycle, then Trivy scans the produced Spring Boot executable JAR for Java-library vulnerabilities. The scan examines the already-resolved libraries packaged in the artifact, avoiding a second Maven Central dependency-resolution pass.
+- **Policy regression:** the dependency workflow scans an isolated, intentionally vulnerable Log4j fixture. It passes only when Trivy emits CVE-2021-44228 and returns a non-zero exit code.
+
+The workflows run on relevant pull requests and pushes, weekly on Monday, and manually where configured. The backend audit is part of Backend CI, which is also scheduled, so it does not depend on POM file changes to run.
 
 ## Severity and failure policy
 
 - **Blocking threshold:** HIGH and CRITICAL dependency vulnerabilities.
 - **Unfixed findings:** are not ignored automatically. A finding is reviewed and either fixed or documented as a formally approved exception.
-- **Scanner failure:** an unavailable vulnerability database, missing report, failed dependency resolution or service outage is an incomplete scan, never a clean result.
+- **Scanner failure:** an unavailable vulnerability database, missing report, failed package build or incomplete scan is not a clean result.
 - **Policy regression:** the isolated Log4Shell fixture must produce a report containing CVE-2021-44228 and a non-zero scan result. The policy-test job fails if it does not.
 
 ## Triage procedure
@@ -27,20 +28,20 @@ Workflow triggers are dependency-manifest changes, pull requests that change the
 
 ## Scanner data and limitations
 
-Trivy's Java scanner reads Maven `pom.xml` files and resolves dependency metadata from local or remote Maven repositories. Its vulnerability database is maintained separately from Maven Central. If Trivy cannot download its vulnerability database or resolve dependencies, treat the scan as incomplete. Trivy does not guarantee that every optional or unsupported Maven scope is analyzed; inspect the report for dependencies it could not resolve.
+Trivy supports scanning Java JAR/WAR/PAR/EAR packages and Maven `pom.xml` files. The backend workflow scans the packaged Spring Boot JAR after Maven has resolved and packaged the application dependencies. This avoids a second online Maven metadata-resolution pass during the scan. Trivy still needs its vulnerability database to be available and updated. If Trivy cannot update that database or cannot inspect the packaged artifact, treat the scan as incomplete.
 
-The earlier OWASP Dependency-Check runs failed when the NVD service returned HTTP 524. Those failures did not prove that the backend had vulnerable dependencies or that it was clean. The current workflow uses Trivy for the Maven graph so it is not solely dependent on that NVD endpoint.
+Reference: [Trivy Java dependency scanning](https://trivy.dev/docs/latest/coverage/language/java/).
 
 ## Security and runtime boundaries
 
 - GitHub Actions permissions remain read-only for repository contents.
 - No production credentials, customer records or shop database are used by the scanner.
-- CI scanning may require internet access to update scanner databases and resolve Maven package metadata.
+- CI scanning may require internet access to update vulnerability databases.
 - The packaged bookstore application remains local/offline at runtime and does not call the scanner or any vulnerability service.
 - The intentionally vulnerable fixture is under `security/test-fixtures/`, outside the application source and build context. It must never be added as an app dependency or bundled in the installer.
 
 ## Current evidence status
 
-- Frontend npm audit: passed in the prior release-candidate run.
-- Backend Maven vulnerability scanning: earlier OWASP scan incomplete because NVD returned HTTP 524.
-- Trivy backend scan and controlled policy test: added in the current PR; final status must be read from its GitHub Actions run before issue #302 is closed.
+- Frontend npm audit: passed in the first PR validation run.
+- Trivy policy test: passed; the controlled fixture produced CVE-2021-44228 and a non-zero scan result.
+- Actual packaged backend scan: the initial POM scan was blocked by Maven Central HTTP 429. The scan has been moved to Backend CI after Maven packaging, where Trivy examines the resolved JAR. Check the latest Backend CI run before marking #302 complete.
