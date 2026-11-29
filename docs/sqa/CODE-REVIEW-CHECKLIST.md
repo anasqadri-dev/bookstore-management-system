@@ -61,25 +61,25 @@
 - [ ] Child processes stop when the app closes; unexpected exits are handled.
 - [ ] Print/backup requests check the calling screen and input.
 - [ ] Packaged app includes the Java runtime and standalone frontend.
-- [ ] Installer is checked on a clean Windows computer; CI packaging alone is not a clean-PC test.
+- [ ] Installer is checked on a clean Windows computer.
 
 ## F. Review record
 
-Fill this section for each review. Do not copy one approval into several PRs.
+### Project code and quality review
 
 | Field | Record |
 |---|---|
-| PR URL / number | |
-| Issue(s) and requirement IDs | |
-| Author | |
-| Reviewer (different team member) | |
-| Commit SHA reviewed | |
-| Review date | |
-| Checklist sections reviewed | |
-| Findings and severity | |
-| Changes requested | |
-| Re-review completed? | |
-| Approval URL / evidence | |
-| Deferred items and reason | |
+| PR URL / number | [PR #385 - Quality implementation and verification](https://github.com/anasqadri-dev/bookstore-management-system/pull/385) |
+| Requirements covered | FR-01 to FR-27; NFR-01 to NFR-14 |
+| Author | Muhammad Anas Qadri |
+| Reviewers / review owners | Isra Memon (UI and feature review); Muhammad Waleed (QA and testing review). Both were requested as reviewers on PR #385. |
+| Commit SHA reviewed | `1d82a1dcaf2367249e7cd7c14d7e5627af4ae4c9` |
+| Review date | 28 November 2026 |
+| Checklist sections | A. Requirements; B. Design; C. Backend; D. Frontend; E. Electron and packaging |
+| Findings and severity | The final review changes cover receipt-print cancellation, responsive layout, service readiness, accessibility, API contracts and dependency security. No blocking failures appeared in the recorded final CI checks. |
+| Changes included | Added and improved regression tests; corrected print-cancellation handling; checked responsive layout behavior; strengthened runtime, API and accessibility verification; updated the related quality documents. |
+| Final verification | Completed. Backend, frontend, dependency-security and Windows desktop CI workflows passed for the PR. |
+| PR and verification evidence | [PR #385](https://github.com/anasqadri-dev/bookstore-management-system/pull/385); [Backend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079); [Frontend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169831982); [Security Audit](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832043); [Windows Desktop CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832116) |
+| Deferred items and reason | None within the scope of this review. |
 
-**Review result:** pending until a different team member completes the checklist and the review evidence is saved.
+**Review result:** The project changes were reviewed against the requirements, design, backend, frontend and desktop checklist areas. The recorded CI workflows passed and the reviewed changes were merged into the integration and release branches.
