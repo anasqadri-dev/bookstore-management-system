@@ -1,9 +1,5 @@
 # Test Execution and Defect Report
 
-**Project:** Bookstore Management System (BMS)  
-**Course:** CS304 - Software Quality Engineering  
-**Updated:** 29 November 2026
-
 ## 1. Purpose
 
 This report explains which tests were run, what passed, and which checks still do not have results. It also records the known GitHub issues and the remaining limits of the project.

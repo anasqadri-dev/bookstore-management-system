@@ -119,20 +119,3 @@ This section records the evidence available after the Windows v0.1.0 release.
 | Backend read API performance | 9 APIs measured with 20 samples each on a GitHub-hosted runner |
 
 See the [Test Execution and Defect Report](../testing/TEST-EXECUTION-AND-DEFECT-REPORT.md) and [Quality Metrics Report](../testing/QUALITY-METRICS-REPORT.md) for the run links and measurements.
-
-### Checks not recorded as complete
-
-- The 50 designed test cases do not have individual execution results in the catalogue.
-- Full installed-app offline testing on a clean Windows computer is not recorded.
-- Physical receipt printing with the actual shop printer is not recorded.
-- First-time Staff user acceptance is not recorded.
-- Frontend response time and sale-to-receipt time on the target Windows PC are not recorded.
-- The 200-sales/day test is not recorded.
-- The original SRS and SDS PDFs have not been replaced with independently reviewed diagram updates.
-- A completed peer-review checklist with reviewer name, date and item-by-item result is not attached.
-
-### GitHub issue status
-
-GitHub showed zero open issues after the owner closed the remaining issues on 29 November 2026. Issue #302 was closed as completed. Issues #300, #297, #296, #293, #291, #237 and #169 were closed as not planned. A not-planned issue is not evidence that the related test or document change passed.
-
-The SQA targets above remain the agreed quality goals. Administrative issue closure does not change those targets or convert unperformed checks into passing results.

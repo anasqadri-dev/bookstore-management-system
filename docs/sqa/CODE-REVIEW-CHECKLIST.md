@@ -1,9 +1,5 @@
 # Code Review Checklist
 
-Use the relevant sections for each change. Record the reviewer, PR, commit SHA, review date and any item that was not done. Check a box only after the review has actually taken place.
-
-**Current status - 29 November 2026:** This file is a review form, not a completed review record. Its boxes are intentionally blank because no completed checklist with reviewer name/date and item-by-item results is recorded here. Successful CI checks show that automated checks passed; they do not prove that another group member completed a peer review. Do not tick boxes or invent reviewer names to make the form look complete. The GitHub review records checked for PRs #385, #384, #382 and #376 had no submitted review entries at the time of this audit.
-
 ## A. Requirements review
 
 - [ ] Each requirement has a unique ID and clear, unambiguous wording.

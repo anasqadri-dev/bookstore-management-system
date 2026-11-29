@@ -1,7 +1,5 @@
 # Functional Requirements Register
 
-**Baseline:** Bookstore Management System SRS supplied for CS304, Fall 2026. The SRS PDF is authoritative; this register is a quick reference and is not a replacement or scope amendment.
-
 | ID | Requirement summary | SRS priority |
 |---|---|---|
 | FR-01 | Login using username and password | High |

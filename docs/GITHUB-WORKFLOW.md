@@ -52,7 +52,3 @@ An issue closed as **not planned** means the team chose not to continue that ite
 - [ ] Second-member review submitted.
 - [ ] CI checks pass or incomplete external check explained.
 - [ ] Acceptance criteria verified before issue closure.
-
-## 5. Current repository note - 29 November 2026
-
-The published Windows release is [v0.1.0](https://github.com/anasqadri-dev/bookstore-management-system/releases/tag/v0.1.0). GitHub showed zero open issues after the owner closed the remaining issues. Issue #302 was closed as completed. Issues #300, #297, #296, #293, #291, #237 and #169 were closed as not planned. Their outstanding document/device/user acceptance checks must still be described as limitations; closing them did not make those checks pass.

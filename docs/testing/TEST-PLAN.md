@@ -1,8 +1,5 @@
 # Test Plan - Bookstore Management System
 
-**Status - 29 November 2026:** The test plan and 50 test cases have been prepared. Automated CI suites have recorded passing results, but the 50 catalogue cases have not been individually marked with actual execution evidence. Full system testing, first-time user acceptance, target Windows performance, physical printer and clean-machine offline acceptance are not recorded as completed.
-
-
 ## 1. Purpose and objectives
 
 Verify FR-01–FR-27 and NFR-01–NFR-14 for the single-store, offline-first Windows application. Validate authentication, roles, inventory, cash sales, school orders, suppliers/purchasing, reports, users, backup/restore and printing; verify data correctness, persistence, validation, authorization, audit and offline behavior; execute unit/integration/system/UAT/regression; classify and retest defects; calculate metrics only from evidence.

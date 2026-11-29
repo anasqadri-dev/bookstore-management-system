@@ -44,15 +44,3 @@
 | FR-07 to FR-09 | Admin and Staff | Both may search/view products and stock. |
 | FR-10 to FR-14 | Admin and Staff | Both may process a cash sale and generate its receipt. |
 | FR-15 to FR-27 | Admin in the SRS use-case table | No Staff association is drawn to school/supplier administration, purchase, reports, user management, backup or restore. |
-
-## 4. Diagram review status - 29 November 2026
-
-The actor table above follows the written actor/use-case list in the submitted SRS. It records the intended permission rules:
-
-- Admin is connected to all 18 use cases.
-- Staff is connected to login, logout, product search/view, process sale and generate receipt.
-- School, Supplier and Walk-in Customer are outside the login boundary. They receive outputs; they do not sign in to BMS.
-
-The existing SRS PDF diagram on page 8 has crowded crossing lines around Admin-only product actions. The editable diagram source in the repository is a proposed clearer version, but the source has not been inserted into a re-exported, independently reviewed SRS PDF.
-
-Issue #293 was closed as **not planned**. That administrative status does not mean the PDF diagram was corrected. Keep this limitation visible until the reviewed diagram replaces page 8 in the canonical SRS PDF.

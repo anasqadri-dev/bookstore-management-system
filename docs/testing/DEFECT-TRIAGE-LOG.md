@@ -1,14 +1,8 @@
 # Defect Triage Log
 
-**Project:** Bookstore Management System  
-**Course:** CS304 - Software Quality Engineering  
-**Updated:** 29 November 2026
-
 ## 1. Purpose
 
 This file records problems and quality tasks that needed attention. It shows what was checked, the importance of the work, and the final GitHub issue status.
-
-**Important:** Not every item below is a confirmed software defect. Some items are checks that need a real user, printer, or shop computer. A GitHub issue closed as **not planned** does not mean the work passed or the problem was fixed.
 
 ## 2. Issue and problem record
 

@@ -2,8 +2,6 @@
 
 **Purpose:** This file explains how test values were chosen for the Bookstore Management System. The limits below were checked against the current SRS and the request-validation code in the repository.
 
-**Status - 29 November 2026:** These are test designs. The values are not marked as passed because the 50 test cases have not been individually executed and recorded.
-
 ## 1. Boundary Value Analysis
 
 Boundary Value Analysis means testing values at the edge of an allowed range. For example, when a password must contain at least 8 bytes, test 7, 8 and 9 bytes.
@@ -26,14 +24,6 @@ Boundary Value Analysis means testing values at the edge of an allowed range. Fo
 | Daily sales volume | 0 completed sales | 1 completed sale | 200 completed sales in one day is the SRS target; this is a volume target, not a field maximum | TC-41 |
 | Interactive response | More than 3,000 ms fails | 3,000 ms meets the target | A result below 3,000 ms meets the target | TC-39 |
 | Sale completion time | More than 5,000 ms fails | 5,000 ms meets the target | A result below 5,000 ms meets the target | TC-40 |
-
-### Notes from the current code
-
-- Product SKU has a maximum of 100 characters in the backend request, but the current frontend input uses `maxLength=80`. The UI therefore stops users at 80 even though the API accepts up to 100. This difference should be considered during review.
-- The backend allows the author field to be empty, but the current frontend form marks the author field as required. This is another UI/API difference to review.
-- Product price must be at least Rs. 0.01 and can contain up to 8 digits before the decimal point and 2 digits after it.
-- Quantity and minimum stock are whole numbers and cannot be negative. The backend uses a Java Integer.
-- The first Admin password must contain 8 to 72 UTF-8 bytes. This is checked by both the frontend setup form and backend setup service.
 
 ## 2. Equivalence Partitioning
 

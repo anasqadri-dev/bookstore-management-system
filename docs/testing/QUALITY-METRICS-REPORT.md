@@ -1,9 +1,5 @@
 # Software Quality Metrics Report
 
-**Project:** Bookstore Management System (BMS)  
-**Course:** CS304 - Software Quality Engineering  
-**Updated:** 29 November 2026
-
 ## 1. Purpose
 
 This report shows simple measurements collected from the project's automated tests and performance checks. Each result includes its source so it can be checked.
