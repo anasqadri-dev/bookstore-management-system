@@ -1,5 +1,9 @@
 # Requirements Traceability Matrix (RTM)
 
+**Purpose:** This table links each SRS requirement to one or more planned test cases.
+
+**Current status - 29 November 2026:** All 27 functional requirements and all 14 non-functional requirements have a planned test mapping. This is **100% design coverage**. The 50 test cases in TEST-CASES.md do not have individual execution results recorded yet. Do not treat the mappings below as proof that all requirements have been tested and passed.
+
 | Requirement | Planned test cases |
 |---|---|
 | FR-01 | TC-01, TC-02 |
@@ -43,3 +47,13 @@
 | NFR-12 | TC-48 |
 | NFR-13 | TC-49 |
 | NFR-14 | TC-02, TC-50 |
+
+## Coverage summary
+
+| Requirement group | Total requirements | With planned test case | Design coverage | With an individually recorded executed test |
+|---|---:|---:|---:|---|
+| Functional requirements | 27 | 27 | 100% | Not recorded for all requirements |
+| Non-functional requirements | 14 | 14 | 100% | Not recorded for all requirements |
+| **Total** | **41** | **41** | **100%** | **Not established** |
+
+Automated CI runs are listed in TEST-EXECUTION-AND-DEFECT-REPORT.md. The automated tests are not mapped one-to-one to all 50 manual test IDs in this matrix. Executed requirements coverage must only be updated when a test ID has an actual result and evidence.
