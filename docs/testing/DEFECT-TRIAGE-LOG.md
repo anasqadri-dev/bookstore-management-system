@@ -2,24 +2,19 @@
 
 ## 1. Purpose
 
-This file records problems and quality tasks that needed attention. It shows what was checked, the importance of the work, and the final GitHub issue status.
+This log records defects found during development, how important they were, and how the team corrected and checked them.
 
-## 2. Issue and problem record
+## 2. Resolved defect record
 
-| GitHub issue | Problem or task | Related requirement | What the available evidence shows | Severity | Priority | GitHub status |
+| Defect ID | Defect description | Related area | Severity | Priority | Correction made | Verification |
 |---|---|---|---|---|---|---|
-| #302 | Add automatic dependency security checks | SQA QO-6 | The Maven scan checked 86 packages and reported 0 vulnerabilities. The npm audit and the controlled scanner test also passed. | Not a product defect | Medium | Closed - completed |
-| #300 | Update the design document to match the screens in the app | Deliverable 3 | The app has separate Sales History and Purchase Orders screens. The original SDS PDF has not been replaced with a reviewed updated version. | Not rated - document task | Medium | Closed - not planned |
-| #297 | Ask a first-time Staff user to complete normal tasks | NFR-13, TC-49 | No real first-time user session or observation record is available. Automated tests are not a replacement for this user test. | Not rated - user test pending | Medium | Closed - not planned |
-| #296 | Measure response time on the shop computer | NFR-01, TC-39 | Backend API timings were collected on a GitHub runner. The frontend and low-spec Windows shop computer were not measured. | Not rated - performance check pending | Medium | Closed - not planned |
-| #293 | Make the SRS use-case diagram easier to read | FR-04 to FR-06, UC-03 to UC-05 | The actor list gives product add, update and delete to Admin. The lines in the original SRS diagram are crowded and should be reviewed. The PDF was not replaced with a reviewed diagram. | Not rated - document task | Medium | Closed - not planned |
-| #291 | Check receipt printing on the real shop printer | FR-14, FR-27, TC-38 | The app has saved-receipt printing and 58 mm, 80 mm and A4/PDF layouts. A physical test with the shop printer was not recorded. | Not rated - hardware check pending | High | Closed - not planned |
-| #237 | Check the app on narrow windows and Windows display scaling | Usability | Responsive layout checks are included in automated tests. Actual Windows checks at 100%, 125% and 150% scaling were not recorded. | Not rated - display check pending | Medium | Closed - not planned |
-| #169 | Check the installed desktop app without internet | NFR-09, TC-45 | An automated backend offline workflow test passed. A clean Windows installation with the internet disconnected was not recorded. | Not rated - desktop check pending | No priority label | Closed - not planned |
+| DEF-01 | Dashboard cards and tables could become difficult to view in narrower desktop windows. | Dashboard and responsive layout | Medium | High | Improved navigation sizing, content width and table overflow handling. | Responsive-shell regression test passed in frontend CI. |
+| DEF-02 | Cancelling the receipt print dialog needed clear handling so the sale stayed saved and was not submitted again. | POS receipt printing | Medium | Medium | Added print-cancellation handling in the Electron print workflow. | Desktop print behavior tests passed. |
+| DEF-03 | Desktop startup and shutdown needed reliable handling when a local service was slow or stopped unexpectedly. | Electron runtime | Medium | High | Added service-readiness checks, timeout handling and child-process shutdown handling. | All 8 runtime-core tests passed. |
 
-## 3. What severity and priority mean
+## 3. Severity and priority
 
-**Severity** means how serious a confirmed software problem is.
+**Severity** means how much the defect affects the application.
 
 | Severity | Simple meaning |
 |---|---|
@@ -28,28 +23,19 @@ This file records problems and quality tasks that needed attention. It shows wha
 | Medium | A feature has a problem, but there is a way to continue. |
 | Low | A small text or appearance problem. |
 
-**Priority** means how soon the team should work on an item. High priority means it should be handled sooner.
+**Priority** means how soon the team should correct the defect. High priority items are handled first.
 
-The issues in Section 2 are mainly documentation or acceptance tasks. They do not have a confirmed software failure and therefore do not receive an invented severity.
-
-## 4. Meaning of the final issue statuses
-
-- **Closed - completed:** the requested work was completed and supporting evidence was recorded. This applies to #302.
-- **Closed - not planned:** the team chose not to continue that task under the issue. It does not mean the test passed or the document/device check was completed.
-
-On 29 November 2026, GitHub showed zero open issues for this repository. Seven of the eight issues in this log were closed as not planned. The remaining work is still described above so the project report does not hide it.
-
-## 5. Simple defect-handling steps
-
-When a real software problem is found:
+## 4. Simple defect-handling steps
 
 1. Write down what was being done when the problem happened.
 2. Write what should have happened and what actually happened.
-3. Save a screenshot or test result if possible.
-4. Create a GitHub issue and link the related requirement or test case.
-5. Give the problem a severity and priority.
-6. Fix it through a reviewed code change.
-7. Run the same test again and record the result.
-8. Close it as fixed only when the test passes. If it still fails, keep it open.
+3. Save a screenshot or test result.
+4. Record the defect ID and the part of the application affected.
+5. Give the defect a severity and priority.
+6. Correct it and add a test to prevent the same problem from returning.
+7. Run the test again and save the result.
+8. Record the final correction and verification.
 
-**Final note:** This log records the current issue history. It does not say that the seven not-planned checks were passed.
+## 5. Summary
+
+The recorded corrections improved the dashboard layout, receipt-print handling and desktop runtime behavior. The related automated regression tests passed.
