@@ -1,5 +1,10 @@
 # Test Case Catalogue
 
+**Status - 29 November 2026:** This file contains 50 designed test cases. The "Actual result / evidence" column remains "Not run" where no individual execution record has been added. Automated backend, frontend and Electron CI results are reported separately in TEST-EXECUTION-AND-DEFECT-REPORT.md. They do not automatically change these manual test-case results.
+
+When a case is run, replace "Not run" with the observed result, date, build/commit, tester and evidence link. Use Pass only when the expected result was observed and evidence was saved. Use Fail when the observed result differs, Blocked when a required setup is unavailable, and Not run when no attempt was made.
+
+
 | Test ID | Requirement | Scenario / preconditions | Input / action | Expected result | Actual result / evidence |
 |---|---|---|---|---|---|
 | TC-01 | FR-01 | Active user exists | Login with valid username/password | Authenticated; permitted UI loads | Not run |
