@@ -64,4 +64,4 @@ Equivalence Partitioning means splitting input into groups that should behave in
 5. For stock, confirm that a rejected sale does not reduce stock.
 6. Record the test case ID, date, app version, actual result and screenshot or test log.
 
-**Reminder:** These tables describe what should be tested. A case is only Pass after the test is run and evidence is saved.
+The selected boundary values and input groups are used by the project test cases to check normal, minimum, maximum and invalid input.
