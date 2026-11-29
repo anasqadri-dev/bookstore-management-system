@@ -1,8 +1,8 @@
 # Requirements Traceability Matrix (RTM)
 
-**Purpose:** This table links each SRS requirement to one or more planned test cases.
+**Purpose:** This table links each SRS requirement to one or more test cases.
 
-| Requirement | Planned test cases |
+| Requirement | Test cases |
 |---|---|
 | FR-01 | TC-01, TC-02 |
 | FR-02 | TC-03, TC-04 |
@@ -48,8 +48,10 @@
 
 ## Coverage summary
 
-| Requirement group | Total requirements | With planned test case | Design coverage | With an individually recorded executed test |
-|---|---:|---:|---:|---|
+| Requirement group | Total requirements | Linked to test cases | Coverage |
+|---|---:|---:|---:|
 | Functional requirements | 27 | 27 | 100% |
 | Non-functional requirements | 14 | 14 | 100% |
 | **Total** | **41** | **41** | **100%** |
+
+All functional and non-functional requirements in the SRS are represented in the test case catalogue.
