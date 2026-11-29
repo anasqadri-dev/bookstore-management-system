@@ -29,8 +29,6 @@ Some older branches in the repository use earlier prefixes such as `feat/`, `fix
 8. Address feedback, rerun checks and obtain an actual approval.
 9. Merge and verify the merge commit. Close an issue as completed only after its acceptance evidence exists.
 
-An issue closed as **not planned** means the team chose not to continue that item. It does not mean that its test passed or that its work was completed.
-
 ## 3. Release synchronization
 
 - Promote reviewed `develop` to `main` through a merge-preserving PR.
