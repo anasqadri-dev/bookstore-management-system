@@ -1,10 +1,5 @@
 # Test Plan — Bookstore Management System
 
-**Project:** Qadri Book Store, Shahi Bazaar, Rohri  
-**Course:** CS304 Software Quality Engineering, Fall 2026  
-**Baseline:** submitted SRS and SDS PDFs  
-**Status:** test design and procedure. A planned test is not an executed test.
-
 ## 1. Purpose and objectives
 
 Verify FR-01–FR-27 and NFR-01–NFR-14 for the single-store, offline-first Windows application. Validate authentication, roles, inventory, cash sales, school orders, suppliers/purchasing, reports, users, backup/restore and printing; verify data correctness, persistence, validation, authorization, audit and offline behavior; execute unit/integration/system/UAT/regression; classify and retest defects; calculate metrics only from evidence.

@@ -1,7 +1,5 @@
 # Requirements Traceability Matrix (RTM)
 
-**Baseline:** BMS SRS FR-01–FR-27 and NFR-01–NFR-14. This matrix maps planned cases. Mapping does not mean execution.
-
 | Requirement | Planned test cases |
 |---|---|
 | FR-01 | TC-01, TC-02 |
@@ -45,19 +43,3 @@
 | NFR-12 | TC-48 |
 | NFR-13 | TC-49 |
 | NFR-14 | TC-02, TC-50 |
-
-## Coverage definitions
-
-- Design coverage = requirements with at least one mapped case ÷ total requirements × 100.
-- Executed requirements coverage = requirements with at least one executed case (Pass or Fail, with evidence) ÷ total requirements × 100.
-- Not run and Blocked do not count as executed.
-- Failed but executed cases count as tested coverage; they do not count as passed requirements.
-- Report FRs (27), NFRs (14), and combined (41) denominators separately.
-
-## Review checklist
-
-- [ ] Every SRS requirement ID appears in this matrix.
-- [ ] Mappings agree with the source SRS and acceptance criteria.
-- [ ] Added UI features (e.g. Sales History) are not silently represented as original SRS requirements.
-- [ ] Executed case IDs have dated evidence and build commit.
-- [ ] Executed coverage is recalculated after each test cycle.

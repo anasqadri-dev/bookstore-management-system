@@ -1,8 +1,5 @@
 # Software Quality Metrics Report
 
-**Baseline:** SQA Plan QO-1–QO-6 and SRS NFR-01–NFR-14.  
-**Status:** Definitions and evidence tables prepared. Blank values are not results and must be populated only from actual test records.
-
 ## 1. Metric: Test pass rate
 
 Formula: Passed test cases ÷ Executed test cases × 100.
@@ -11,31 +8,21 @@ Executed = Passed + Failed. Exclude Blocked and Not run. Report high-priority ca
 
 Target: overall pass rate at least 90%; all High-priority cases pass.
 
-| Run / build | Passed | Failed | Executed | Pass rate | High-priority passed / executed | Evidence |
-|---|---:|---:|---:|---:|---|---|
-| Final regression | | | | | | |
-
 ## 2. Metric: Requirements test coverage
 
 Formula: Requirements with at least one executed test ÷ Total requirements × 100.
 
 The SRS contains 27 FRs and 14 NFRs (41 combined). A mapped but unexecuted case does not count. A failed but executed case counts as tested coverage, not as a passed requirement.
 
-| Requirement group | Total | With mapped test | Design coverage | With ≥1 executed test | Executed coverage |
-|---|---:|---:|---:|---:|---:|
-| Functional | 27 | 27 | 100% mapping | | |
-| Non-functional | 14 | 14 | 100% mapping | | |
-| Combined | 41 | 41 | 100% mapping | | |
-
-The 100% values above describe the current authored RTM design mapping only, not executed test coverage.
+| Requirement group | Total | With mapped test | Design coverage |
+|---|---:|---:|---:|
+| Functional | 27 | 27 | 100% mapping |
+| Non-functional | 14 | 14 | 100% mapping |
+| Combined | 41 | 41 | 100% mapping |
 
 ## 3. Metric: Retest effectiveness
 
 Formula: Fixed defects with successful retest ÷ Defects retested × 100.
-
-| Reporting period | Defects fixed | Defects retested | Successful retests | Retest effectiveness | Critical/High open | Evidence |
-|---|---:|---:|---:|---:|---:|---|
-| Final regression | | | | | | |
 
 A code merge without a successful retest is not a successful retest.
 
@@ -45,30 +32,22 @@ Only report if a consistent source-size measure is collected from the same revis
 
 Formula: Confirmed defects ÷ KLOC.
 
-| Source commit | Source KLOC | Confirmed defects | Defects/KLOC | Counting tool and exclusions |
-|---|---:|---:|---:|---|
-| | | | | |
-
-Do not divide open GitHub issue count by repository size or guessed LOC.
-
 ## 5. Performance evidence
 
 | Metric | SRS target | Actual result | Hardware/dataset | Evidence |
 |---|---|---|---|---|
-| Backend API p95 — product list | ≤3,000 ms | 23 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — product search | ≤3,000 ms | 5 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — low-stock products | ≤3,000 ms | 3 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — dashboard | ≤3,000 ms | 5 ms | GitHub-hosted Ubuntu runner; local 200-record fixture; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — schools | ≤3,000 ms | 4 ms | GitHub-hosted Ubuntu runner; 200 seeded schools; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — suppliers | ≤3,000 ms | 4 ms | GitHub-hosted Ubuntu runner; 200 seeded suppliers; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — purchase orders | ≤3,000 ms | 77 ms | GitHub-hosted Ubuntu runner; 200 seeded purchase orders; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — sales report | ≤3,000 ms | 7 ms | GitHub-hosted Ubuntu runner; 200 seeded sales; 20 samples | Backend CI #46170832030 |
-| Backend API p95 — inventory report | ≤3,000 ms | 11 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
-| Frontend navigation/action p95 | ≤3,000 ms | Not measured | Target Windows PC needed | See PERFORMANCE-AND-USABILITY-ACCEPTANCE.md |
+| Backend API — product list | ≤3,000 ms | 23 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Backend API — product search | ≤3,000 ms | 5 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Backend API — low-stock products | ≤3,000 ms | 3 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Backend API — dashboard | ≤3,000 ms | 5 ms | GitHub-hosted Ubuntu runner; local 200-record fixture; 20 samples | Backend CI #46170832030 |
+| Backend API — schools | ≤3,000 ms | 4 ms | GitHub-hosted Ubuntu runner; 200 seeded schools; 20 samples | Backend CI #46170832030 |
+| Backend API — suppliers | ≤3,000 ms | 4 ms | GitHub-hosted Ubuntu runner; 200 seeded suppliers; 20 samples | Backend CI #46170832030 |
+| Backend API — purchase orders | ≤3,000 ms | 77 ms | GitHub-hosted Ubuntu runner; 200 seeded purchase orders; 20 samples | Backend CI #46170832030 |
+| Backend API — sales report | ≤3,000 ms | 7 ms | GitHub-hosted Ubuntu runner; 200 seeded sales; 20 samples | Backend CI #46170832030 |
+| Backend API — inventory report | ≤3,000 ms | 11 ms | GitHub-hosted Ubuntu runner; 200 seeded products; 20 samples | Backend CI #46170832030 |
+| Frontend navigation/action | ≤3,000 ms | Not measured | Target Windows PC needed | See PERFORMANCE-AND-USABILITY-ACCEPTANCE.md |
 | Sale-to-receipt | ≤5,000 ms | Not measured here | Target Windows PC needed | TC-40 |
 | 200 sales/day | 200 transactions without errors | Not measured here | Defined fixture/local DB | TC-41 |
-
-Record p50, p95, maximum, sample count, warm/cold state, dataset size and full hardware configuration. Do not report one best timing.
 
 ## 6. Evidence limitations
 

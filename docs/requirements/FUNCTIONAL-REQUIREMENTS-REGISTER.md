@@ -50,9 +50,3 @@
 | NFR-12 | Important actions are logged with user and time |
 | NFR-13 | Simple screens for users with basic computer skills |
 | NFR-14 | Clear labels and success/error/confirmation guidance |
-
-## Scope guardrails
-
-The approved scope is a single local bookstore Windows desktop app, offline operation, SQLite persistence, Admin and Staff roles, cash POS, inventory, school orders/quotations, suppliers/purchase orders, reports, user management, backup/restore and printing. E-commerce, online payments, multi-branch management, AI forecasting and mobile apps are out of scope.
-
-Sales History and a separate Purchase Orders navigation item appear in the delivered UI. See [Implementation Alignment](../design/IMPLEMENTATION-ALIGNMENT.md) and issue #300 for the formal scope/SDS decision required. Do not silently treat these implementation facts as original SRS requirements.

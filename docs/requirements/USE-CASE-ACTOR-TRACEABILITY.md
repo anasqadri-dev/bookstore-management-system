@@ -1,10 +1,5 @@
 # SRS actor-to-use-case traceability
 
-**Source:** submitted Bookstore Management System SRS, §1.4 (Users), §2 (Functional Requirements), and §4.2 (Use Case List).  
-**Corrected diagram source:** [USE-CASE-ACTOR-DIAGRAM.mmd](USE-CASE-ACTOR-DIAGRAM.mmd).
-
-This review reproduces the actor list in SRS §4.2 instead of inferring use-case access from the screen menu.
-
 ## 1. Actor boundary
 
 | Actor | SRS boundary | Application access |
@@ -15,7 +10,7 @@ This review reproduces the actor list in SRS §4.2 instead of inferring use-case
 | Supplier | External supplier | Does not log in; receives purchase-order output |
 | Walk-in Customer | External counter customer | Does not log in; receives a sale receipt |
 
-## 2. Exact use-case associations from SRS §4.2
+## 2. Exact use-case associations from SRS
 
 | UC ID | Use case | SRS actor(s) | Related FRs |
 |---|---|---|---|
@@ -49,21 +44,3 @@ This review reproduces the actor list in SRS §4.2 instead of inferring use-case
 | FR-07 to FR-09 | Admin and Staff | Both may search/view products and stock. |
 | FR-10 to FR-14 | Admin and Staff | Both may process a cash sale and generate its receipt. |
 | FR-15 to FR-27 | Admin in the SRS use-case table | No Staff association is drawn to school/supplier administration, purchase, reports, user management, backup or restore. |
-
-## 4. External-party treatment
-
-SRS §1.4 lists School, Supplier and Walk-in Customer as outside parties that receive outputs; the §4.2 use-case table does not assign them authenticated application use cases. The diagram therefore draws dotted information-delivery lines to these parties, not solid actor-to-use-case associations. They have no login, account or BMS permission.
-
-## 5. Diagram review checklist
-
-- [x] UC-01 to UC-18 appear exactly once in the editable diagram source.
-- [x] Every solid Admin/Staff association matches the actor column in SRS §4.2.
-- [x] Add Product, Update Product and Delete Product connect only to Admin.
-- [x] Staff has no association to Admin-only use cases.
-- [x] External parties are outside the authentication boundary and are represented as output recipients.
-- [ ] A second contributor independently verifies the actor assignments and approves the canonical SRS revision.
-- [ ] Export the reviewed diagram and replace the old diagram on page 8 of the canonical SRS PDF.
-
-## 6. Remaining formal-document action
-
-The repository now contains an editable Mermaid source for the corrected diagram. The SRS PDF supplied by the instructor is a separate formal artifact; its page 8 still needs the diagram source rendered and inserted, then the PDF must be re-exported and reviewed. This Markdown file and diagram source do not claim that the PDF itself has already been replaced.

@@ -39,7 +39,3 @@ Examples: feat/<short-feature>, fix/<short-bug>, test/<short-test>, docs/<short-
 - [ ] Second-member review submitted.
 - [ ] CI checks pass or incomplete external check explained.
 - [ ] Acceptance criteria verified before issue closure.
-
-## 5. Audit evidence
-
-Keep issue links, PR URLs, review records, CI links, commit SHAs, screenshots and test outputs. An open branch is not completed work. A merged PR is not proof of physical/UAT acceptance.

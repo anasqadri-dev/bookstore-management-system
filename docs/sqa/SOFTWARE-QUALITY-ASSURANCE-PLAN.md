@@ -1,13 +1,5 @@
 # Software Quality Assurance Plan
 
-**Project:** Bookstore Management System (BMS)  
-**Course:** CS304 — Software Quality Engineering, BS Software Engineering, Section A, Fall 2026  
-**Institution:** Sukkur IBA University  
-**Instructor:** Dr. Khursheed Ali  
-**Team:** Muhammad Anas Qadri, Isra Memon, Muhammad Waleed
-
-**Status:** Markdown working copy/supplement prepared from the submitted SQA Plan. It records current project status and does not claim that every review or test has been executed.
-
 ## 1. Purpose and scope
 
 This plan defines quality objectives, attributes, standards, reviews, risks, testing, responsibilities, defect handling, exit criteria and metrics for the single-store offline-first BMS. The submitted SRS remains the authoritative functional and non-functional baseline.
@@ -54,11 +46,7 @@ The submitted plan references IEEE 730 (SQA guidance), ISO/IEC 25010 (quality at
 5. Feedback is addressed and relevant checks rerun.
 6. Merge only after review/checks pass; close issues only after evidence verifies acceptance.
 
-Self-review or automated CI is not a substitute for a second-member review.
-
 ## 6. Risk register
-
-The original SQA Plan listed backend implementation readiness, tight schedule, uneven contributions, requirement changes, money/stock correctness, database loss, low-spec performance, printer compatibility, security weaknesses, merge conflicts and technology-version changes. Backend source now exists, so the original “backend not built” risk is historical/mitigated.
 
 | Risk | Impact | Mitigation | Current follow-up |
 |---|---|---|---|
@@ -113,7 +101,3 @@ Techniques: equivalence partitioning, boundary-value analysis, positive, negativ
 - Performance includes sample count, dataset, hardware, p50/p95 and max. Do not report a single best run.
 
 See [Quality Metrics Report](../testing/QUALITY-METRICS-REPORT.md). Blank result fields mean no actual measurement has been entered yet.
-
-## 11. Schedule
-
-The submitted plan proposes a four-week sequence: requirements/design, implementation, testing/defect correction and final evaluation/documentation. It is a preliminary plan, not a record of completed dates. The final report must record actual dates/deviations.

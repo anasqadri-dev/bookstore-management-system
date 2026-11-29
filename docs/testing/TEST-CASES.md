@@ -1,10 +1,5 @@
 # Test Case Catalogue
 
-**Baseline:** BMS SRS FR-01–FR-27 and NFR-01–NFR-14.  
-**Rule:** Expected result is the oracle. Actual-result/evidence fields remain pending until each case is run. Keep IDs stable for the RTM.
-
-Outcome values: Pass / Fail / Blocked / Not run. Do not mark Pass without evidence.
-
 | Test ID | Requirement | Scenario / preconditions | Input / action | Expected result | Actual result / evidence |
 |---|---|---|---|---|---|
 | TC-01 | FR-01 | Active user exists | Login with valid username/password | Authenticated; permitted UI loads | Not run |
@@ -57,7 +52,3 @@ Outcome values: Pass / Fail / Blocked / Not run. Do not mark Pass without eviden
 | TC-48 | NFR-12 | Audit logging enabled | Perform login, sale, delete/admin action | Log includes action, actor and time without secrets | Not run |
 | TC-49 | NFR-13 | Clean install and first-time Staff participant | Moderator-free task: login, find stock, sell item, review receipt, logout | Completes without developer help; time/errors/help requests recorded | Not run; participant needed |
 | TC-50 | NFR-14 | Main screens and validation paths | Inspect labels; trigger success/error/confirmation | Clear labels and actionable messages | Not run |
-
-## Per-run record
-
-For each test, record build commit, date/time, tester, OS/runtime, database fixture, preconditions, actual input, observed result, outcome, evidence URL/path, linked defect, fix commit and retest outcome. Enter the results in TEST-EXECUTION-AND-DEFECT-REPORT.md.
