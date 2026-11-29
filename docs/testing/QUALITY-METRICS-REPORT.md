@@ -37,7 +37,7 @@ A planned test is not counted as a passed test. A result is included only when t
 
 `(306 / 306) x 100 = 100%`
 
-<badge color="success">100% of the recorded automated tests passed</badge>
+**Result: 100% of the recorded automated tests passed.**
 
 **Evidence:**
 - [Backend CI run #46169832079](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079)
