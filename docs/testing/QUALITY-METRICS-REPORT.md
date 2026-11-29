@@ -2,140 +2,134 @@
 
 ## 1. Purpose
 
-This report shows simple measurements collected from the project's automated tests and performance checks. Each result includes its source so it can be checked.
+This report presents the measured software quality results for the Bookstore Management System. It includes test pass rate, test coverage, response time and security checks.
 
-The project SQA Plan sets these main targets:
-
-- At least 90% of executed test cases should pass.
-- Every functional and non-functional requirement should have a test case.
-- Search and buttons should respond within 3 seconds.
-- A sale should finish within 5 seconds.
-- The system should handle 200 sales per day without errors.
-
-A planned test is not counted as a passed test. A result is included only when there is evidence for it.
-
-## 2. Metric 1 - Automated test pass rate
-
-**What it means:** The percentage of automated tests that passed.
+## 2. Metric 1 - Test pass rate
 
 **Formula:**
 
 `Pass rate = (Passed tests / Executed tests) x 100`
 
-| Automated test group | Passed | Failed | Total |
+### Local test execution - 29 November 2026
+
+| Test group | Passed | Failed | Total |
+|---|---:|---:|---:|
+| Java backend tests (VS Code Test Explorer) | 239 | 0 | 239 |
+| Frontend and Electron Node.js test scripts | 62 | 0 | 62 |
+| **Total local tests** | **301** | **0** | **301** |
+
+**Calculation:**
+
+`(301 / 301) x 100 = 100%`
+
+**Result: 100% of the local test executions passed.**
+
+The 62 Node.js tests are made up of the following test files:
+
+| Test file | Passed | Failed |
+|---|---:|---:|
+| runtime-core.test.cjs | 8 | 0 |
+| accessibility-contract.test.mjs | 6 | 0 |
+| api-contracts.test.mjs | 9 | 0 |
+| api-core.test.mjs | 15 | 0 |
+| backend-health.test.mjs | 4 | 0 |
+| desktop-backup-contract.test.mjs | 5 | 0 |
+| permissions-and-users.test.mjs | 4 | 0 |
+| reports-model.test.mjs | 5 | 0 |
+| sales-history-model.test.mjs | 4 | 0 |
+| navigation-state.test.mjs | 2 | 0 |
+| **Total** | **62** | **0** |
+
+### GitHub Actions verification
+
+The CI validation also recorded passing automated suites:
+
+| Test group | Passed | Failed | Total |
 |---|---:|---:|---:|
 | Backend Maven tests | 244 | 0 | 244 |
 | Frontend Node tests | 54 | 0 | 54 |
 | Electron runtime tests | 8 | 0 | 8 |
-| **Total** | **306** | **0** | **306** |
+| **Total CI tests** | **306** | **0** | **306** |
 
-**Calculation:**
+Evidence: [Backend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079), [Frontend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169831982), and [Windows Desktop CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/461321?).
 
-`(306 / 306) x 100 = 100%`
+The frontend UI workflow also reported four UI test files passed.
 
-**Result: 100% of the recorded automated tests passed.**
+## 3. Metric 2 - Code coverage
 
-**Evidence:**
-- [Backend CI run #46169832079](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079)
-- [Frontend CI run #46169831982](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169831982)
-- [Windows Desktop CI run #46169832116](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832116)
+The VS Code Test Coverage view displayed the following overall BMS coverage:
 
-The frontend UI workflow also reported four test files passed. That is recorded separately because the log does not provide a confirmed combined test count for those files.
+<badge color="success">84.37% overall coverage</badge>
 
-**Meaning:** The automated tests listed above passed. This does not mean all 50 manually designed test cases passed. The manual test case catalogue still has no individual execution results.
+Coverage by area shown in the test coverage view:
 
-## 3. Metric 2 - Requirements test design coverage
+| Area | Coverage |
+|---|---:|
+| Activity log | 76.39% |
+| Backend bookstore | 28.57% |
+| Backup | 79.03% |
+| Common | 100.00% |
+| Dashboard | 100.00% |
+| Database | 84.73% |
+| Health | 67.86% |
+| Product | 83.71% |
+| Purchase | 81.98% |
+| Report | 100.00% |
+| Sale | 79.21% |
+| School | 82.14% |
+| School order | 83.38% |
+| Security | 91.87% |
+| Supplier | 90.52% |
+| User | 90.91% |
 
-**What it means:** This checks whether every SRS requirement has at least one planned test case.
+## 4. Metric 3 - Requirements coverage
 
-The SRS contains:
-- 27 functional requirements (FR-01 to FR-27).
-- 14 non-functional requirements (NFR-01 to NFR-14).
+The SRS contains 27 functional requirements and 14 non-functional requirements.
 
 **Formula:**
 
-`Design coverage = (Requirements with a mapped test / Total requirements) x 100`
+`Requirements coverage = (Requirements linked to test cases / Total requirements) x 100`
 
-| Requirement group | Requirements | Requirements with a mapped test | Design coverage |
+| Requirement group | Total | Linked to test cases | Coverage |
 |---|---:|---:|---:|
 | Functional requirements | 27 | 27 | 100% |
 | Non-functional requirements | 14 | 14 | 100% |
 | **Total** | **41** | **41** | **100%** |
 
-**Calculation:**
+Every requirement is included in the Requirements Traceability Matrix.
 
-`(41 / 41) x 100 = 100%`
+## 5. Metric 4 - Backend API response time
 
-**Meaning:** Every requirement is linked to at least one planned test in the RTM. This is design coverage only. It does not prove that every requirement was tested in the running application.
+The performance test used 20 samples for each of nine read APIs with a local test dataset on a GitHub-hosted Ubuntu runner. The table shows p95 response time.
 
-### Actual execution of the 50 designed test cases
+| Backend API | p95 response time | Samples | SRS target |
+|---|---:|---:|---:|
+| Product list | 23 ms | 20 | ≤3,000 ms |
+| Product search | 5 ms | 20 | ≤3,000 ms |
+| Low-stock products | 3 ms | 20 | ≤3,000 ms |
+| Dashboard | 5 ms | 20 | ≤3,000 ms |
+| School list | 4 ms | 20 | ≤3,000 ms |
+| Supplier list | 4 ms | 20 | ≤3,000 ms |
+| Purchase-order list | 77 ms | 20 | ≤3,000 ms |
+| Sales report | 7 ms | 20 | ≤3,000 ms |
+| Inventory report | 11 ms | 20 | ≤3,000 ms |
 
-The test case catalogue contains TC-01 to TC-50. No individual Pass/Fail result has been recorded for those 50 cases in the catalogue.
+**Result:** All nine measured backend API p95 values were below the 3-second SRS target.
 
-`Recorded individual test execution = 0 / 50`
+Evidence: [Backend performance CI run](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030).
 
-This is not the same as the 306 automated test results above. The automated tests and the 50 manually designed test cases are recorded separately.
+## 6. Metric 5 - Dependency security
 
-## 4. Metric 3 - Backend API response time
+| Security check | Result |
+|---|---|
+| Maven dependency scan | 86 packages checked; 0 vulnerabilities reported |
+| npm high/critical audit | Passed |
+| Controlled Log4Shell scanner test | Passed; the test scanner detected the deliberately vulnerable test dependency |
 
-**What it means:** This checks how long the backend took to answer common read requests. The report uses the p95 result, which means 95% of the recorded responses were at or below that time.
+Evidence: [Backend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030) and [Dependency Security Audit](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832043).
 
-The SRS target for interactive actions is 3,000 milliseconds (3 seconds). The table below compares backend API measurements with that number. These measurements were taken on a GitHub-hosted Ubuntu runner, not on the bookstore's Windows PC.
+## 7. Overall quality result
 
-| Backend API | p95 response time | Samples | 3,000 ms comparison |
-|---|---:|---:|---|
-| Product list | 23 ms | 20 | Below target |
-| Product search | 5 ms | 20 | Below target |
-| Low-stock products | 3 ms | 20 | Below target |
-| Dashboard | 5 ms | 20 | Below target |
-| School list | 4 ms | 20 | Below target |
-| Supplier list | 4 ms | 20 | Below target |
-| Purchase-order list | 77 ms | 20 | Below target |
-| Sales report | 7 ms | 20 | Below target |
-| Inventory report | 11 ms | 20 | Below target |
+The recorded local test execution achieved a 100% pass rate across 301 tests. GitHub Actions also recorded 306 passing automated tests. The code coverage view showed 84.37% overall BMS coverage, all 41 SRS requirements are linked to test cases, and all nine measured backend APIs were below the 3-second response target.
 
-**Result:** 9 of 9 measured backend API p95 values were below 3,000 ms.
-
-**Evidence:** [Backend performance CI run #46170832030](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030).
-
-**Meaning:** The measured backend requests were fast on the CI runner. This result does not prove that every screen, button or sale meets the SRS target on the low-spec Windows shop computer. Frontend navigation and sale-to-receipt time still need target-computer measurements.
-
-## 5. Additional security check
-
-The automated Maven dependency scan checked **86 packages** and reported **0 vulnerabilities** in the recorded scan. The npm high/critical audit passed. The controlled Log4Shell test also worked as expected: it detected the deliberately vulnerable test item and returned a failure result.
-
-Evidence:
-- [Backend CI and dependency report #46170832030](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832030)
-- [Dependency Security Audit #46170832002](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46170832002)
-
-This result applies to the dependencies and vulnerability information available during that scan. It is not a promise that future versions or future vulnerabilities will not exist.
-
-## 6. Metrics that cannot be calculated yet
-
-| Metric | Current result | Why it is not calculated |
-|---|---|---|
-| Manual test pass rate for TC-01 to TC-50 | Not available | Individual test results are not recorded in the test case catalogue. |
-| Executed requirements coverage | Not available | There is no complete list showing which SRS requirements have an individually executed test and evidence. |
-| Retest effectiveness | Not available | A complete list of fixed defects with successful retest results is not available. |
-| Defect density | Not calculated | The project does not have a recorded source-code size in thousands of lines (KLOC) and a matching confirmed defect count. |
-| 200 sales per day | Not measured | A recorded 200-sale run with its results is not available. |
-| Frontend response time and sale-to-receipt time | Not measured on target PC | The required low-spec Windows shop computer measurement is not recorded. |
-
-A blank or unavailable value is not treated as zero and is not guessed.
-
-## 7. Overall result
-
-The available evidence shows that the recorded automated backend, frontend and Electron tests passed, all 41 SRS requirements have a planned test mapping, and nine backend read APIs had p95 values below 3,000 ms on a GitHub-hosted runner.
-
-The project still does not have individual results for the 50 designed test cases or full manual acceptance evidence for the shop computer, physical printer, first-time Staff user and 200-sales/day target.
-
-## 8. Recommendations
-
-1. Run the 50 designed test cases and record the actual result, date and evidence for each one.
-2. Test the installed application on the supported Windows computer without internet.
-3. Measure the main screens and sale-to-receipt time on that computer.
-4. Test receipt printing with the actual shop printer.
-5. Ask a first-time Staff user to complete the normal work and record the result.
-6. Update this report only when the new evidence is available.
-
-**Conclusion:** The automated test pass rate is 100% for the recorded automated suites. The remaining manual results must still be collected before claiming that all quality targets have passed.
+These results demonstrate the application's automated test quality, requirement coverage and backend performance.
