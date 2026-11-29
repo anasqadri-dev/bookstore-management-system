@@ -1,59 +1,182 @@
 # Bookstore Management System (BMS)
 
-A local-first bookstore management project for Qadri Book Store, Shahi Bazaar, Rohri. Developed for **Software Quality Engineering (CS304)** at Sukkur IBA University, Fall 2026.
+A simple, local-first desktop application for managing the daily work of **Qadri Book Store, Shahi Bazaar, Rohri, Pakistan**.
 
-> **Current status:** Active development. The Spring Boot backend and Next.js frontend are implemented, and the core dashboard, inventory, POS, school-order, supplier/purchasing, reports, and account-administration screens are connected to the local API. The Electron main/preload runtime is implemented and GitHub Actions has built/uploaded the Windows NSIS installer; clean-machine Windows acceptance is still pending. Do not use this project for live store transactions until the remaining verification work is complete.
+The Bookstore Management System brings inventory, cash sales, school orders, suppliers, purchase orders, reports and account management together in one application. It is developed as a Software Quality Engineering project for **CS304 at Sukkur IBA University, Fall 2026**.
 
-## What is in the repository?
+**GitHub repository:** https://github.com/anasqadri-dev/bookstore-management-system  
+**Windows desktop release:** [Download Bookstore Management System v0.1.0](https://github.com/anasqadri-dev/bookstore-management-system/releases/tag/v0.1.0)
 
-| Component | Current implementation |
-| --- | --- |
-| Backend | Java 25, Spring Boot 4.1.2, Spring Security, Spring Data JPA/Hibernate, SQLite REST API |
-| Frontend | Next.js 16, React 19, TypeScript, Tailwind CSS 4 dashboard |
-| Database | Local SQLite file stored in the Windows user application-data directory by default |
-| Authentication | Backend session-based Admin/Staff login and authorization; first Admin is created through a one-time local setup screen |
-| Desktop packaging | Electron runtime and Windows NSIS installer build run successfully in CI; manual clean-machine validation remains pending |
-| Frontend tests | Node.js built-in test runner via `npm test`; deterministic API/model/accessibility regression tests are present, while comprehensive React component tests remain in progress |
-| Backend tests | Maven Wrapper test suite |
+---
 
-Backend endpoints cover products, sales, school orders, suppliers, purchase orders, reports, authentication, administration, and database backup/restore. Core frontend modules are connected to their documented endpoints, but component-level regression coverage and manual acceptance remain in progress. See the [implementation alignment supplement](docs/design/IMPLEMENTATION-ALIGNMENT.md) for screen responsibilities, role access, and desktop-runtime status.
+## 1. Main features
 
-## Repository structure
+| Module | What you can do |
+|---|---|
+| Dashboard | View a summary of bookstore activity and important information. |
+| Inventory | Add, view, search, update and manage books, prices and stock quantities. |
+| Point of Sale (POS) | Prepare a cash sale, add books to the cart, calculate the total and save the sale. |
+| Sales History | Find previous sales and open their saved receipts. |
+| Receipt Printing | Print saved receipts using 58 mm, 80 mm or A4/PDF layouts. |
+| School Management | Save school information and use it when preparing school orders. |
+| School Orders | Create school orders, prepare quotations and manage order progress. |
+| Suppliers | Save and manage supplier information. |
+| Purchase Orders | Create purchase orders and record received stock. |
+| Reports | View sales and inventory reports. |
+| User Management | Allow the Admin to manage Staff accounts and access. |
+| Backup and Restore | Create a database backup and restore data through Settings. |
+
+## 2. User roles
+
+The application has two login roles:
+
+| Role | Main responsibilities |
+|---|---|
+| **Admin** | Manages the bookstore system, inventory, users, schools, suppliers, purchases, reports, backups and other administrative functions. |
+| **Staff** | Uses the permitted counter functions, including product search, stock viewing, cash sales and receipts. |
+
+School, Supplier and Walk-in Customer are external business participants. They do not need BMS login accounts.
+
+## 3. Technology stack
+
+| Part | Technology |
+|---|---|
+| Backend | Java 25, Spring Boot 4.1.2, Spring Security |
+| Backend data access | Spring Data JPA and Hibernate |
+| Database | SQLite |
+| Frontend | Next.js 16, React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| Desktop application | Electron |
+| JavaScript runtime and package manager | Node.js 22 and npm |
+| Backend testing | JUnit 5, Spring Boot Test and Mockito |
+| Frontend testing | Node.js built-in test runner, Vitest and React Testing Library |
+| Desktop testing | Node.js built-in test runner |
+| Version control | Git and GitHub |
+| Build and quality checks | Maven Wrapper and GitHub Actions |
+
+## 4. How the application works
+
+The desktop application uses three main parts:
+
+1. **Electron** opens and manages the Windows desktop application.
+2. **Next.js frontend** displays the screens and communicates with the backend.
+3. **Spring Boot backend** checks requests, applies business rules and saves information in SQLite.
+
+The backend follows four layers:
+
+`Controller → Service → Repository → Entity`
+
+- **Controller:** receives requests from the frontend.
+- **Service:** applies the bookstore's rules and calculations.
+- **Repository:** communicates with the database.
+- **Entity:** represents information stored in database tables.
+
+The application runs its services locally. The backend uses the loopback address `127.0.0.1` and the default API port is `8080`. The frontend development server uses port `3000`.
+
+The SQLite database is stored in the Windows user's application-data folder by default:
+
+`%APPDATA%\BookstoreManagementSystem\bookstore.db`
+
+The database location can be changed with the `BMS_DATABASE_PATH` environment variable.
+
+## 5. Repository structure
+
+The main folders are organised as follows:
 
 ```text
 bookstore-management-system/
-├── backend-bookstore-management-system/  # Spring Boot API, tests, Maven Wrapper
-├── frontend/                            # Next.js dashboard
-├── desktop/                             # Electron runtime and Windows packaging (in progress)
-├── docs/                                # SRS, SDS and SQE project documents
-├── .github/                             # GitHub workflows and templates
+│
+├── backend-bookstore-management-system/
+│   ├── src/main/java/       # Spring Boot application code
+│   ├── src/main/resources/  # Configuration and database schema
+│   ├── src/test/java/       # Backend automated tests
+│   ├── docs/                # Backend guides and technical documents
+│   └── mvnw.cmd             # Maven Wrapper for Windows
+│
+├── frontend/
+│   ├── src/app/             # Next.js application
+│   ├── src/components/      # Dashboard and feature screens
+│   ├── src/lib/             # API and shared frontend functions
+│   └── tests/               # Frontend automated tests
+│
+├── desktop/
+│   ├── main.cjs             # Electron main process
+│   ├── preload.cjs          # Safe functions exposed to the UI
+│   ├── runtime-core.cjs     # Desktop runtime management
+│   └── tests/               # Desktop runtime tests
+│
+├── docs/
+│   ├── requirements/        # SRS and requirement documents
+│   ├── design/              # Software design documents
+│   ├── sqa/                 # Quality assurance documents
+│   └── testing/             # Test plans, results and metrics
+│
+├── .github/
+│   ├── ISSUE_TEMPLATE/      # Issue templates
+│   ├── workflows/           # Automated build and test workflows
+│   └── PULL_REQUEST_TEMPLATE.md
+│
+├── security/                # Security test fixtures
 ├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
 ```
 
-The Electron runtime scaffold is under `desktop/`; a Windows installer build is defined in `.github/workflows/desktop-windows.yml`. The generated installer still requires clean Windows 10/11 and offline acceptance before release. Frontend tests live under `frontend/tests/`.
+## 6. Download and install the Windows application
 
-## Run locally (Windows PowerShell)
+The Windows installer is available from the project's GitHub Releases page.
 
-**Prerequisites:** JDK **25**, Node.js **22** with npm, and Git. A separate Maven installation is **not required**: the backend includes `mvnw.cmd`. Initial dependency downloads may require internet access; the eventual bookstore runtime is intended to work locally/offline.
+1. Open the [Bookstore Management System v0.1.0 release](https://github.com/anasqadri-dev/bookstore-management-system/releases/tag/v0.1.0).
+2. Download `Bookstore.Management.System.Setup.0.1.0.exe`.
+3. Run the installer and choose the installation folder.
+4. Open Bookstore Management System from the desktop shortcut or Start Menu.
+5. On a new database, the application displays the one-time **Create your Admin account** screen.
+6. Enter the Admin's full name, username and a unique password.
+7. After creating the account, sign in using those details.
 
-1. Clone the repository and enter it:
+There is no shared default Admin password. The first Admin chooses the password during setup.
+
+## 7. Run the project locally (Windows)
+
+Use these instructions when you want to run the project from its source code instead of opening the installed desktop application.
+
+### Prerequisites
+
+Install the following tools:
+
+- **JDK 25** — required to run and build the Java backend.
+- **Node.js 22** — includes npm and is used by the frontend and Electron tooling.
+- **Git** — required to download the repository.
+
+You do not need to install Maven separately because the backend includes the Maven Wrapper. An internet connection is normally needed the first time to download project dependencies.
+
+### Step 1 — Download the project
+
+Open PowerShell and run:
 
 ```powershell
 git clone https://github.com/anasqadri-dev/bookstore-management-system.git
 cd bookstore-management-system
 ```
 
-2. Start the backend in the first terminal:
+### Step 2 — Start the backend
+
+Open the first PowerShell terminal:
 
 ```powershell
 cd backend-bookstore-management-system
 .\mvnw.cmd spring-boot:run
 ```
 
-The backend listens at `http://127.0.0.1:8080` by default. **For first-time setup**, open `http://127.0.0.1:3000` after starting the frontend. The local dashboard presents a one-time Admin setup form when the database has no user accounts. The owner chooses a unique password; no default password is shipped. See the [first-run setup guide](backend-bookstore-management-system/README.md#initial-admin-account-provisioning). Do not commit passwords or database files.
+The backend starts at:
 
-3. In a **second PowerShell terminal**, from the repository root, start the frontend:
+`http://127.0.0.1:8080`
+
+Keep this terminal open while using the application.
+
+### Step 3 — Start the frontend
+
+Open a second PowerShell terminal from the project root:
 
 ```powershell
 cd frontend
@@ -61,61 +184,187 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:3000`. The frontend defaults to the API at `http://127.0.0.1:8080`; see [frontend configuration](frontend/README.md) for `NEXT_PUBLIC_API_BASE_URL`, session cookies, CSRF, and troubleshooting.
+Open your browser and visit:
 
-### Run quality checks
+`http://127.0.0.1:3000`
 
-Backend (from `backend-bookstore-management-system/`):
+The frontend connects to the local backend automatically.
+
+### Step 4 — Create the first Admin account
+
+When the database is new, the application displays the first-time Admin setup form.
+
+Enter:
+- Owner/Admin full name.
+- Admin username.
+- A unique password.
+- Password confirmation.
+
+The first Admin account is created only once for that database. After setup, use the normal login screen.
+
+For more information, see [Backend README — Initial Admin Account Provisioning](backend-bookstore-management-system/README.md#initial-admin-account-provisioning).
+
+## 8. Run the desktop application from source
+
+To run the Electron desktop shell during development, first prepare the backend JAR and frontend standalone build.
+
+From the repository root, run the following commands in order:
+
+**Build the backend:**
+
+```powershell
+cd backend-bookstore-management-system
+.\mvnw.cmd clean package -DskipTests
+```
+
+**Build the frontend for Electron:**
+
+```powershell
+cd ..\frontend
+npm ci
+npm run build:desktop
+```
+
+**Start the Electron application:**
+
+```powershell
+cd ..\desktop
+npm install
+npm test
+npm start
+```
+
+The desktop development runtime uses JDK 25 from `JAVA_HOME` or the system PATH and the backend JAR created in the backend folder.
+
+For desktop packaging details, see [desktop/README.md](desktop/README.md). The Windows installer workflow is defined in `.github/workflows/desktop-windows.yml`.
+
+## 9. Run tests and quality checks
+
+The project includes automated tests for backend logic, frontend behavior, API communication, accessibility rules, permissions, database operations and the Electron runtime.
+
+### Backend tests
+
+Run from `backend-bookstore-management-system/`:
 
 ```powershell
 .\mvnw.cmd clean test
 ```
 
-Frontend (from `frontend/`):
+### Frontend tests and checks
+
+Run from `frontend/`:
 
 ```powershell
 npm ci
 npm test
+npm run test:ui
 npm run lint
 npm run build
 ```
 
-The [frontend CI workflow](.github/workflows/frontend-ci.yml) runs `npm ci`, `npm test`, lint, and production build using Node 22. The current frontend suite covers API transport, role policy, navigation state, report and Sales History models, backend readiness, and accessibility source contracts; full component workflow coverage remains in progress. Backend tests use isolated test databases, not the bookstore's production SQLite file.
+### Electron tests
 
-## Documentation
+Run from `desktop/`:
 
-- [SQE documentation index and deliverable status](docs/README.md)
-- [Software Requirements Specification (SRS)](docs/requirements/Bookstore-Management-System-SRS.pdf)
-- [Software Design Specification (SDS)](docs/design/Bookstore-Management-System-SDS.pdf)
-- [Implementation alignment supplement](docs/design/IMPLEMENTATION-ALIGNMENT.md) — current screen map, role access, and implemented/planned architecture
-- [Desktop runtime and Windows installer guide](desktop/README.md) — Electron process lifecycle and packaging workflow
-- [Windows release acceptance checklist](desktop/WINDOWS-ACCEPTANCE-CHECKLIST.md) — manual installer, offline, backup, printer, and uninstall verification
-- [Project proposal](docs/Project%20Proposal.pdf)
-- [SQE project requirements description](docs/SQE%20Project%20Requirements%20Description.pdf)
-- [Backend architecture, setup, and Admin bootstrap](backend-bookstore-management-system/README.md)
-- [Frontend setup and limitations](frontend/README.md)
-- [Backend API contract](backend-bookstore-management-system/docs/API-CONTRACT.md)
-- [Database backup and restore guide](backend-bookstore-management-system/docs/DATABASE-BACKUP-RESTORE.md)
-- [Contribution and pull-request workflow](CONTRIBUTING.md)
+```powershell
+npm install
+npm test
+```
 
-## Quality and collaboration
+### Recorded quality results
 
-The project follows requirements traceability, peer review, validation, automated backend testing, and frontend lint/build checks. New integrations should test success, validation failures, authorization failures, network errors, and persisted data behavior. Do not claim an issue is completed until its acceptance criteria are verified.
+The local test session on 29 November 2026 recorded:
 
-Work on a focused branch, open a pull request against `develop`, request peer review, and merge only after required checks and approval. Issues are closed manually after the merged change is verified.
+| Test group | Passed | Failed | Total |
+|---|---:|---:|---:|
+| Java backend tests | 239 | 0 | 239 |
+| Frontend and Electron Node.js tests | 62 | 0 | 62 |
+| **Total local tests** | **301** | **0** | **301** |
 
-## Team
+The VS Code Test Coverage view displayed **84.37% overall BMS code coverage**.
+
+GitHub Actions also recorded **306 automated tests passed and 0 failed** across the backend, frontend and Electron test groups. These are separate test executions.
+
+For calculations and detailed results, see the [Software Quality Metrics Report](docs/testing/QUALITY-METRICS-REPORT.md) and [Test Execution and Defect Report](docs/testing/TEST-EXECUTION-AND-DEFECT-REPORT.md).
+
+## 10. GitHub Actions
+
+The repository uses GitHub Actions to run project checks automatically.
+
+| Workflow | Purpose |
+|---|---|
+| `.github/workflows/backend-ci.yml` | Builds the backend and runs Java tests. |
+| `.github/workflows/frontend-ci.yml` | Installs frontend dependencies, runs tests, lint and production build. |
+| `.github/workflows/desktop-windows.yml` | Builds and tests the Windows desktop application and installer. |
+| `.github/workflows/dependency-security.yml` | Checks project dependencies for known security vulnerabilities. |
+
+You can see workflow runs in the repository's [Actions tab](https://github.com/anasqadri-dev/bookstore-management-system/actions).
+
+## 11. Project documentation
+
+The `docs/` folder contains the documentation prepared for the Software Quality Engineering course.
+
+| Document | File |
+|---|---|
+| Project Proposal | [docs/Project Proposal.pdf](docs/Project%20Proposal.pdf) |
+| Instructor's Project Requirements | [docs/SQE Project Requirements Description.pdf](docs/SQE%20Project%20Requirements%20Description.pdf) |
+| Software Requirements Specification | [SRS PDF](docs/requirements/Bookstore-Management-System-SRS.pdf) |
+| Functional Requirements Register | [FUNCTIONAL-REQUIREMENTS-REGISTER.md](docs/requirements/FUNCTIONAL-REQUIREMENTS-REGISTER.md) |
+| Use-Case Actor Traceability | [USE-CASE-ACTOR-TRACEABILITY.md](docs/requirements/USE-CASE-ACTOR-TRACEABILITY.md) |
+| Software Design Specification | [SDS PDF](docs/design/Bookstore-Management-System-SDS.pdf) |
+| Software Quality Assurance Plan | [SOFTWARE-QUALITY-ASSURANCE-PLAN.md](docs/sqa/SOFTWARE-QUALITY-ASSURANCE-PLAN.md) |
+| Code Review Checklist | [CODE-REVIEW-CHECKLIST.md](docs/sqa/CODE-REVIEW-CHECKLIST.md) |
+| Test Plan | [TEST-PLAN.md](docs/testing/TEST-PLAN.md) |
+| Test Cases | [TEST-CASES.md](docs/testing/TEST-CASES.md) |
+| BVA and Equivalence Partitioning | [BVA-EP-ANALYSIS.md](docs/testing/BVA-EP-ANALYSIS.md) |
+| Requirements Traceability Matrix | [REQUIREMENTS-TRACEABILITY-MATRIX.md](docs/testing/REQUIREMENTS-TRACEABILITY-MATRIX.md) |
+| Test Execution and Defect Report | [TEST-EXECUTION-AND-DEFECT-REPORT.md](docs/testing/TEST-EXECUTION-AND-DEFECT-REPORT.md) |
+| Defect Triage Log | [DEFECT-TRIAGE-LOG.md](docs/testing/DEFECT-TRIAGE-LOG.md) |
+| Software Quality Metrics Report | [QUALITY-METRICS-REPORT.md](docs/testing/QUALITY-METRICS-REPORT.md) |
+| GitHub Workflow | [GITHUB-WORKFLOW.md](docs/GITHUB-WORKFLOW.md) |
+
+More technical instructions are available in:
+- [Backend README](backend-bookstore-management-system/README.md)
+- [Frontend README](frontend/README.md)
+- [Desktop README](desktop/README.md)
+- [Backend API Contract](backend-bookstore-management-system/docs/API-CONTRACT.md)
+- [Database Backup and Restore Guide](backend-bookstore-management-system/docs/DATABASE-BACKUP-RESTORE.md)
+- [Windows Acceptance Checklist](desktop/WINDOWS-ACCEPTANCE-CHECKLIST.md)
+
+## 12. Team
 
 Software Engineering, Sukkur IBA University — Fall 2026.
 
-| Member | Primary responsibility |
-| --- | --- |
+| Team member | Responsibility |
+|---|---|
 | Muhammad Anas Qadri | Project coordination, architecture and integration |
 | Isra Memon | UI/UX and feature development |
 | Muhammad Waleed | Quality assurance and testing |
 
 **Instructor:** Dr. Khursheed Ali
 
-## License
+## 13. Contributing
 
-License and distribution terms have not yet been finalized by the project team.
+The project uses GitHub for version control and team collaboration.
+
+For new work:
+
+1. Create a branch from `develop`.
+2. Use a clear branch name such as `feature/inventory-search`, `bugfix/receipt-total`, `test/sales-validation` or `docs/readme-update`.
+3. Make small commits with clear messages.
+4. Run the relevant tests.
+5. Open a Pull Request targeting `develop`.
+6. Request a review from another team member.
+7. Address feedback and merge after approval.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) for the full guidelines.
+
+## 14. License
+
+This project is licensed under the [MIT License](LICENSE).
+
+---
+
+**Bookstore Management System**  
+Developed for Software Quality Engineering (CS304)  
+Sukkur IBA University — Fall 2026
