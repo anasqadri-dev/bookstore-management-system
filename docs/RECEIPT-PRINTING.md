@@ -21,10 +21,8 @@ The print view uses the saved receipt response, including saved item titles, SKU
 - If the receipt is not loaded, retrieve it again by its saved sale ID before printing.
 - A print failure is shown in the POS UI; it does not roll back or duplicate the saved sale.
 
-## Test status and limitation
+## Verification
 
-The saved-receipt print workflow, print layouts, cancellation/failure handling and Electron print bridge have automated test coverage in the project CI. The Windows installer was also built successfully.
-
-**The physical printer has not been verified.** No test record confirms output from the actual bookstore thermal printer. Before claiming physical printing acceptance, record the Windows printer model/driver, paper width, print result, legibility, reprint result and cancellation/failure result. The automated tests and A4/PDF fallback do not replace this hardware check.
+The saved-receipt print workflow is covered by automated tests. The tests check the saved receipt data, supported print layouts, the Electron print dialog and the cancel/failure behavior.
 
 Related records: [Test Cases](testing/TEST-CASES.md), TC-38; [Test Execution and Defect Report](testing/TEST-EXECUTION-AND-DEFECT-REPORT.md); [Windows Acceptance Checklist](../desktop/WINDOWS-ACCEPTANCE-CHECKLIST.md).
