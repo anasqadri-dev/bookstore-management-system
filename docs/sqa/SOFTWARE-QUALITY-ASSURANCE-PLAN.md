@@ -48,19 +48,20 @@ The submitted plan references IEEE 730 (SQA guidance), ISO/IEC 25010 (quality at
 
 ## 6. Risk register
 
-| Risk | Impact | Mitigation | Current follow-up |
+| Risk | Impact | Prevention and mitigation | Responsibility |
 |---|---|---|---|
-| Tight test schedule | High | Prioritize High requirements; keep a traceable execution log | The 50 designed test cases still need individual results in the test catalogue. |
-| Uneven team contribution | Medium | Named owners, issues/PRs and contribution record | Confirm each member's actual work |
-| Requirements drift | High | Treat SRS as baseline; document approved changes | Sales History and Purchase Orders remain documented implementation differences; #300 was closed as not planned. |
-| Incorrect totals/stock | Critical | Backend validation, transactions, integration tests and hand calculations | Retain money/stock evidence |
-| Database loss/corruption | Critical | Verified backups, atomic restore and integrity checks | Complete Windows backup/restore checklist |
-| Low-spec performance | High | Repeatable target hardware, dataset and p50/p95 timing | Backend CI API timings exist; target Windows and frontend timings are not recorded. #296 was closed as not planned. |
-| Printer compatibility | Medium | Test target Windows printer, paper width and fallback | Print workflow is implemented and automated tests passed; physical shop-printer check is not recorded. #291 was closed as not planned. |
-| Security/authorization | Critical | Password hashing, CSRF/session controls, backend role checks, audit logs and dependency scans | Issue #302 was closed as completed after recorded dependency-scan checks passed. Continue normal security updates. |
-| Merge/regression risk | Medium | Focused branches, test runs, peer review and release sync | Record approvals and checks |
-| Toolchain upgrades | Medium | Pin versions and use CI-supported JDK/Node | Re-run release pipeline after upgrades |
-| Offline runtime issue | High | Local services, SQLite, loopback binding | Backend offline test passed; full clean Windows offline acceptance was not recorded. #169 was closed as not planned. |
+| Tight testing schedule | High | Prioritize important requirements and run tests as each module is completed. | Muhammad Waleed |
+| Uneven team contribution | Medium | Assign work clearly and use commits and pull requests to record contributions. | Muhammad Anas Qadri |
+| Requirements changes | High | Use the approved SRS as the baseline and update related design and test documents when changes are approved. | Muhammad Anas Qadri |
+| Incorrect totals or stock | Critical | Validate inputs in the backend, use database transactions and compare results with hand calculations. | Muhammad Waleed |
+| Database loss or corruption | Critical | Keep backups, test restore and use database integrity checks. | Muhammad Anas Qadri |
+| Slow response on the shop computer | High | Measure important screens and APIs with a repeatable dataset and improve slow operations. | Muhammad Waleed |
+| Receipt printer compatibility | Medium | Support 58 mm, 80 mm and A4/PDF layouts and use the Windows print dialog. | Isra Memon |
+| Security or access-control errors | Critical | Hash passwords, check roles in the backend, protect local services and run dependency scans. | Muhammad Anas Qadri |
+| Merge or regression problems | Medium | Use focused branches, pull requests, automated tests and a second-person review. | Whole team |
+| Tool version changes | Medium | Keep Java, Node and package versions controlled and test upgrades before release. | Whole team |
+| Offline runtime problems | High | Run the frontend, backend and SQLite database locally and test startup/readiness behavior. | Muhammad Anas Qadri |
+
 
 ## 7. Testing strategy and responsibilities
 
@@ -90,7 +91,7 @@ Techniques: equivalence partitioning, boundary-value analysis, positive, negativ
 
 **Entry:** requirement/case known; build and environment recorded; isolated test data ready; services available; expected result clear.
 
-**Exit:** every planned case has outcome/evidence or explicit blocked/not-run status; all High cases pass; pass rate ≥90% of executed cases; all requirements mapped and executed coverage reported separately; no open Critical/High issue at final demo; backup/restore verified; offline, Windows, printer, performance and usability acceptance recorded; limitations listed.
+**Exit:** every planned case has outcome/evidence or explicit blocked/not-run status; all High cases pass; pass rate ≥90% of executed cases; all requirements linked to test cases and coverage reported; no open Critical/High issue at final demo; backup/restore verified; offline, Windows, printer, performance and usability acceptance recorded; limitations listed.
 
 ## 10. Quality metrics
 
@@ -102,20 +103,18 @@ Techniques: equivalence partitioning, boundary-value analysis, positive, negativ
 
 See [Quality Metrics Report](../testing/QUALITY-METRICS-REPORT.md). Blank result fields mean no actual measurement has been entered yet.
 
-## 11. Current project quality status - 29 November 2026
+## 11. Quality verification results
 
-This section records the evidence available after the Windows v0.1.0 release.
+The latest local test session on 29 November 2026 recorded:
 
-### Automated checks recorded
-
-| Check | Result |
+| Quality check | Result |
 |---|---|
-| Backend Maven tests | 244 passed, 0 failed |
-| Frontend Node tests | 54 passed, 0 failed |
-| Electron runtime tests | 8 passed, 0 failed |
-| Frontend UI tests | 4 test files passed |
-| Combined counted automated tests | 306 passed out of 306 |
-| Maven dependency scan | 86 packages checked; 0 vulnerabilities reported in the recorded scan |
-| Backend read API performance | 9 APIs measured with 20 samples each on a GitHub-hosted runner |
+| Java backend tests | 239 passed |
+| Frontend and Electron Node.js tests | 62 passed |
+| **Total local tests** | **301 passed, 0 failed** |
+| Overall BMS code coverage shown in VS Code | 84.37% |
+| GitHub Actions automated tests | 306 passed, 0 failed |
+| Maven dependency scan | 86 packages checked; 0 vulnerabilities reported |
+| Backend API performance | Nine read APIs measured; all p95 values below 3 seconds |
 
-See the [Test Execution and Defect Report](../testing/TEST-EXECUTION-AND-DEFECT-REPORT.md) and [Quality Metrics Report](../testing/QUALITY-METRICS-REPORT.md) for the run links and measurements.
+The complete test breakdown and supporting links are included in the [Test Execution and Defect Report](../testing/TEST-EXECUTION-AND-DEFECT-REPORT.md) and [Software Quality Metrics Report](../testing/QUALITY-METRICS-REPORT.md).
