@@ -59,7 +59,7 @@ Requirement and acceptance condition identified; build/commit and environment re
 8. Retest original case and adjacent regression cases; record commit and outcome.
 9. Update RTM, defect log and metrics.
 
-Outcome definitions: Pass = expected result observed with evidence; Fail = result differs; Blocked = prerequisite/environment unavailable; Not run = no attempt. A case with no actual-result evidence is not a pass.
+Outcome definitions: Pass = the expected result is observed with evidence; Fail = the observed result differs from the expected result; Blocked = a required test environment or prerequisite is unavailable.
 
 ## 9. Commands (Windows PowerShell)
 
