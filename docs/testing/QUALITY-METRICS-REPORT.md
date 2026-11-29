@@ -51,7 +51,7 @@ The CI validation also recorded passing automated suites:
 | Electron runtime tests | 8 | 0 | 8 |
 | **Total CI tests** | **306** | **0** | **306** |
 
-Evidence: [Backend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079), [Frontend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169831982), and [Windows Desktop CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/461321?).
+Evidence: [Backend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832079), [Frontend CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169831982), and [Windows Desktop CI](https://github.com/anasqadri-dev/bookstore-management-system/actions/runs/46169832116).
 
 The frontend UI workflow also reported four UI test files passed.
 
